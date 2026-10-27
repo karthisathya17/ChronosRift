@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "Chronos Rift temporal puzzle RPG prototype.",
+  "Modules": [
+    {
+      "Name": "ChronosRift",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

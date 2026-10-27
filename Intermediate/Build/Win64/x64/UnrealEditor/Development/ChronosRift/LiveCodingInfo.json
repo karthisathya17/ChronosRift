@@ -1,0 +1,9 @@
+{
+	"RemapUnityFiles": 
+	{
+		"Module.ChronosRift.gen.cpp.obj": [
+			"ChronosRift.init.gen.cpp.obj",
+			"TemporalEntity.gen.cpp.obj"
+		]
+	}
+}
