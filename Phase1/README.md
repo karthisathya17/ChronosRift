@@ -6,13 +6,15 @@
 
 ## Current project check
 
-The ChronosRift project now contains a UE 5.8 `.uproject`, game/editor targets, and an `ATemporalEntity` foundation. The code provides stable entity identity, Past/Present/Future mesh slots, TCL transition bands, reversible morph visuals, a clearance-volume query, anchoring hooks, per-form transform/velocity snapshots and transition samples, a fixed-rate history ring with an R-key kinematic rewind API, and a Q/E/F/G prototype controller with a temporal-state HUD. Full collision reconciliation, verified momentum release, complete form-payload restore, graybox chambers, save/load, and the Phase 1 in-editor preview remain outstanding.
+The ChronosRift project now contains a UE 5.8 `.uproject`, game/editor targets, and an `ATemporalEntity` foundation. The code provides stable entity identity, Past/Present/Future mesh slots, TCL transition bands, reversible morph visuals, swept clearance checks with bounded physics-prop nudges, deferred volatile field-exit reversion to the saved field-entry TCL, anchor controls, per-form transform/velocity snapshots and transition samples, a fixed-rate history ring, H-key swept kinematic launch with gravity, reversed-velocity rewind release, a flying DefaultPawn, Q/E/F/G controls, and F5/F9 SaveGame code. Runtime tuning, attachment-safe reversion, complete form-payload restore, graybox chambers, runtime save/load validation, and the Phase 1 in-editor preview remain outstanding.
 
-Prototype controls: hold **E/Q** to scrub TCL forward/backward, hold **R** to replay the active form's recent motion backward, press **F** to anchor the focused entity, and press **G** to disrupt its anchor and reclaim the charge. Current targeting selects the first temporal entity in the level; a radius-based glove field is still planned.
+Prototype controls: move with **W/A/S/D** and the mouse; use **Space/Ctrl** to fly up/down. Hold **E/Q** to scrub TCL forward/backward, hold **R** to replay the active form's recent motion backward, press **H** to launch the focused entity, press **F** to anchor it, **G** to disrupt and refund the charge, **F5** to save, and **F9** to load. Releasing **R** applies the opposite of the sampled historical velocity. The cyan debug sphere shows the temporal targeting radius; the nearest temporal entity inside it is focused. The HUD shows motion speed, amber blocked-transition feedback, active entity count, aggregate history memory, and observed frame time/FPS.
 
 ## Phase 1 outcome
 
 A small Unreal test project with a persistent temporal entity (SPTE), one reversible Seed ↔ Tree transition, a per-form motion history, safe collision checks, and three graybox chambers. Keep art, world scale, and object count deliberately small until the feasibility gate passes.
+
+The three chamber layouts are generated in `/Game/Maps/Phase1Graybox` by `Scripts/create_phase1_graybox.py`. The map is deliberately not the startup map; open it manually for the agreed Phase 1 preview after runtime preparation is ready.
 
 ## Three-month sequence
 

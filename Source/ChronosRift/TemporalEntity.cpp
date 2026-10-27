@@ -5,6 +5,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
+#include "GameFramework/Pawn.h"
 #include "PhysicsEngine/BodyInstance.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogChronosTemporal, Log, All);
@@ -91,6 +92,11 @@ void ATemporalEntity::BeginPlay()
 void ATemporalEntity::Tick(const float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (!bHistoryReplayActive && DeltaSeconds > 0.0f)
+	{
+		AdvancePrototypeMotion(DeltaSeconds);
+	}
+
 	if (bRecordTemporalHistory && !bHistoryReplayActive && DeltaSeconds > 0.0f)
 	{
 		const float SampleInterval = 1.0f / FMath::Clamp(HistorySampleRateHz, 1.0f, 120.0f);
@@ -137,14 +143,32 @@ bool ATemporalEntity::SetTemporalCharge(const float NewTCL)
 		return false;
 	}
 
-	const FResolvedTCL RequestedState = ResolveTCL(RequestedTCL);
 	const float Direction = RequestedTCL - TemporalCharge;
 	const bool bScrubbingForward = Direction > 0.0f;
-	if (RequestedState.bInTransition && bScrubbingForward && !IsTransitionVolumeClear())
+	bool bCrossesTransitionBand = false;
+	float BlockedBandStart = 0.0f;
+	ETemporalForm BlockedDestinationForm = ETemporalForm::Present;
+	if (bScrubbingForward && TemporalCharge < ChronosTCL::PastPresentEnd
+		&& RequestedTCL > ChronosTCL::PastPresentStart)
+	{
+		bCrossesTransitionBand = true;
+		BlockedBandStart = ChronosTCL::PastPresentStart;
+		BlockedDestinationForm = ETemporalForm::Present;
+	}
+	else if (bScrubbingForward && TemporalCharge < ChronosTCL::PresentFutureEnd
+		&& RequestedTCL > ChronosTCL::PresentFutureStart)
+	{
+		bCrossesTransitionBand = true;
+		BlockedBandStart = ChronosTCL::PresentFutureStart;
+		BlockedDestinationForm = ETemporalForm::Future;
+	}
+
+	if (bCrossesTransitionBand
+		&& !CheckTransitionVolumeAndNudgeDynamicBodies())
 	{
 		const float PreviousTCL = TemporalCharge;
 		const bool bWasAlreadyInSameBand = ResolveTCL(PreviousTCL).bInTransition
-			&& ResolveTCL(PreviousTCL).BandStart == RequestedState.BandStart;
+			&& FMath::IsNearlyEqual(ResolveTCL(PreviousTCL).BandStart, BlockedBandStart);
 
 		// On first entry clamp at the band edge. If an obstacle arrives mid-morph,
 		// hold the current progress so the player can reverse or clear the space.
@@ -154,18 +178,18 @@ bool ATemporalEntity::SetTemporalCharge(const float NewTCL)
 		}
 		else
 		{
-			TemporalCharge = Direction >= 0.0f ? RequestedState.BandStart : RequestedState.BandEnd;
+			TemporalCharge = BlockedBandStart;
 		}
 
 		LastBlockReason = ETemporalBlockReason::DestinationBlocked;
 		ApplyResolvedTCL(ResolveTCL(TemporalCharge));
-		OnTemporalTransitionBlocked(Direction >= 0.0f ? RequestedState.UpperForm : RequestedState.LowerForm, LastBlockReason);
+		OnTemporalTransitionBlocked(BlockedDestinationForm, LastBlockReason);
 		return false;
 	}
 
 	LastBlockReason = ETemporalBlockReason::None;
 	TemporalCharge = RequestedTCL;
-	ApplyResolvedTCL(RequestedState);
+	ApplyResolvedTCL(ResolveTCL(RequestedTCL));
 	return true;
 }
 
@@ -174,6 +198,7 @@ void ATemporalEntity::SetAnchored(const bool bNewAnchored)
 	bIsAnchored = bNewAnchored;
 	if (bIsAnchored)
 	{
+		ClearVolatileFieldChange();
 		LastBlockReason = ETemporalBlockReason::Anchored;
 	}
 }
@@ -182,6 +207,46 @@ void ATemporalEntity::DisruptAnchor()
 {
 	bIsAnchored = false;
 	LastBlockReason = ETemporalBlockReason::None;
+}
+
+void ATemporalEntity::BeginVolatileFieldChange(const float BaselineTCL)
+{
+	if (!bIsAnchored && !bHasVolatileReturnState)
+	{
+		VolatileReturnTCL = FMath::Clamp(BaselineTCL, ChronosTCL::MinValue, ChronosTCL::MaxValue);
+		bHasVolatileReturnState = true;
+	}
+}
+
+void ATemporalEntity::ClearVolatileFieldChange()
+{
+	bHasVolatileReturnState = false;
+	VolatileReturnTCL = 0.0f;
+}
+
+void ATemporalEntity::LaunchPrototypeMotion(const FVector WorldVelocity)
+{
+	if (WorldVelocity.ContainsNaN())
+	{
+		return;
+	}
+	PrototypeMotionVelocity = WorldVelocity.GetClampedToMaxSize(3000.0f);
+}
+
+bool ATemporalEntity::IsOverlappingActorBounds(const AActor* OtherActor) const
+{
+	if (!OtherActor)
+	{
+		return false;
+	}
+
+	const UStaticMeshComponent* ActiveComponent = FormToComponent(ActiveForm, PastForm, PresentForm, FutureForm);
+	if (!ActiveComponent || !ActiveComponent->GetStaticMesh())
+	{
+		return false;
+	}
+
+	return ActiveComponent->Bounds.GetBox().Intersect(OtherActor->GetComponentsBoundingBox(true));
 }
 
 bool ATemporalEntity::GetHistorySample(
@@ -299,17 +364,99 @@ void ATemporalEntity::EndHistoryReplay(const bool bInheritRecordedVelocity)
 	SetActiveCollision(ActiveForm);
 	if (!bInheritRecordedVelocity)
 	{
+	PrototypeMotionVelocity = FVector::ZeroVector;
 		return;
 	}
+
+	// Scrubbing backward in time reverses the recorded motion direction on release.
+	PrototypeMotionVelocity = -LastHistoryReplaySample.LinearVelocity;
 
 	if (UStaticMeshComponent* ActiveComponent = FormToComponent(ActiveForm, PastForm, PresentForm, FutureForm))
 	{
 		if (ActiveComponent->IsSimulatingPhysics())
 		{
-			ActiveComponent->SetPhysicsLinearVelocity(LastHistoryReplaySample.LinearVelocity);
-			ActiveComponent->SetPhysicsAngularVelocityInRadians(LastHistoryReplaySample.AngularVelocityRadians);
+			ActiveComponent->SetPhysicsLinearVelocity(-LastHistoryReplaySample.LinearVelocity);
+			ActiveComponent->SetPhysicsAngularVelocityInRadians(-LastHistoryReplaySample.AngularVelocityRadians);
 		}
 	}
+}
+
+void ATemporalEntity::ExportPersistentState(FTemporalEntityPersistentState& OutState) const
+{
+	OutState.EntityId = TemporalEntityId;
+	OutState.WorldTransform = GetActorTransform();
+	OutState.TemporalCharge = TemporalCharge;
+	OutState.ActiveForm = ActiveForm;
+	OutState.bIsAnchored = bIsAnchored;
+	OutState.LastBlockReason = LastBlockReason;
+	OutState.PuzzleVariables = PuzzleVariables;
+	OutState.FormSnapshots = FormSnapshots;
+	OutState.FormHistories = FormHistories;
+	OutState.LastTransitionAnchor = LastTransitionAnchor;
+	OutState.HistoryClockSeconds = HistoryClockSeconds;
+	OutState.HistorySampleAccumulator = HistorySampleAccumulator;
+	OutState.PrototypeMotionVelocity = PrototypeMotionVelocity;
+	OutState.bHasVolatileReturnState = bHasVolatileReturnState;
+	OutState.VolatileReturnTCL = VolatileReturnTCL;
+}
+
+bool ATemporalEntity::RestorePersistentState(const FTemporalEntityPersistentState& State)
+{
+	if (!State.EntityId.IsValid())
+	{
+		return false;
+	}
+
+	if (bHistoryReplayActive)
+	{
+		EndHistoryReplay(false);
+	}
+
+	TemporalEntityId = State.EntityId;
+	SetActorTransform(State.WorldTransform, false, nullptr, ETeleportType::TeleportPhysics);
+	TemporalCharge = FMath::Clamp(State.TemporalCharge, ChronosTCL::MinValue, ChronosTCL::MaxValue);
+	ActiveForm = State.ActiveForm;
+	bIsAnchored = State.bIsAnchored;
+	LastBlockReason = State.LastBlockReason;
+	PuzzleVariables = State.PuzzleVariables;
+	FormSnapshots = State.FormSnapshots;
+	FormHistories = State.FormHistories;
+	if (FormHistories.Num() != 3)
+	{
+		InitializeHistoryBuffers();
+	}
+	else
+	{
+		const int32 ConfiguredCapacity = FMath::Max(1, FMath::CeilToInt(
+			FMath::Clamp(HistoryDurationSeconds, 1.0f, 300.0f)
+			* FMath::Clamp(HistorySampleRateHz, 1.0f, 120.0f)));
+		for (FTemporalFormHistory& History : FormHistories)
+		{
+			if (History.Samples.Num() != ConfiguredCapacity)
+			{
+				History.Samples.SetNum(ConfiguredCapacity);
+				History.NextWriteIndex = 0;
+				History.NumValidSamples = 0;
+			}
+			else
+			{
+				History.NextWriteIndex = History.Samples.IsEmpty()
+					? 0 : FMath::Clamp(History.NextWriteIndex, 0, History.Samples.Num() - 1);
+				History.NumValidSamples = FMath::Clamp(History.NumValidSamples, 0, History.Samples.Num());
+			}
+		}
+	}
+	LastTransitionAnchor = State.LastTransitionAnchor;
+	HistoryClockSeconds = FMath::Max(0.0, State.HistoryClockSeconds);
+	HistorySampleAccumulator = FMath::Clamp(State.HistorySampleAccumulator, 0.0f,
+		1.0f / FMath::Max(1.0f, HistorySampleRateHz));
+	PrototypeMotionVelocity = State.PrototypeMotionVelocity.GetClampedToMaxSize(3000.0f);
+	bHasVolatileReturnState = State.bHasVolatileReturnState && !bIsAnchored;
+	VolatileReturnTCL = FMath::Clamp(State.VolatileReturnTCL, ChronosTCL::MinValue, ChronosTCL::MaxValue);
+	HistoryReplayAgeSeconds = 0.0f;
+	ApplyResolvedTCL(ResolveTCL(TemporalCharge));
+	LastBlockReason = State.LastBlockReason;
+	return true;
 }
 
 void ATemporalEntity::InitializeHistoryBuffers()
@@ -346,7 +493,7 @@ void ATemporalEntity::RecordHistorySample(const ETemporalForm Form, const double
 	FTemporalHistorySample& Sample = History.Samples[History.NextWriteIndex];
 	Sample.TimeSeconds = TimeSeconds;
 	Sample.WorldTransform = GetActorTransform();
-	Sample.LinearVelocity = GetVelocity();
+	Sample.LinearVelocity = PrototypeMotionVelocity.IsNearlyZero() ? GetVelocity() : PrototypeMotionVelocity;
 	Sample.AngularVelocityRadians = FVector::ZeroVector;
 	if (const UPrimitiveComponent* RootPrimitive = Cast<UPrimitiveComponent>(GetRootComponent()))
 	{
@@ -476,7 +623,7 @@ UStaticMeshComponent* ATemporalEntity::FormToComponent(
 	}
 }
 
-bool ATemporalEntity::IsTransitionVolumeClear() const
+bool ATemporalEntity::CheckTransitionVolumeAndNudgeDynamicBodies()
 {
 	if (!GetWorld() || !TransitionClearance)
 	{
@@ -493,7 +640,7 @@ bool ATemporalEntity::IsTransitionVolumeClear() const
 	QueryParams.AddIgnoredActor(this);
 
 	TArray<FOverlapResult> Overlaps;
-	const bool bHasBlockingOverlap = GetWorld()->OverlapMultiByObjectType(
+	const bool bHasOverlap = GetWorld()->OverlapMultiByObjectType(
 		Overlaps,
 		TransitionClearance->GetComponentLocation(),
 		TransitionClearance->GetComponentQuat(),
@@ -501,7 +648,101 @@ bool ATemporalEntity::IsTransitionVolumeClear() const
 		FCollisionShape::MakeBox(TransitionClearance->GetScaledBoxExtent()),
 		QueryParams);
 
-	return !bHasBlockingOverlap;
+	if (!bHasOverlap)
+	{
+		return true;
+	}
+
+	const bool bCanNudgeThisFrame = LastObstacleNudgeFrame != GFrameCounter;
+	const float DeltaSeconds = FMath::Clamp(GetWorld()->GetDeltaSeconds(), 0.0f, 1.0f / 30.0f);
+	const FVector FieldOrigin = TransitionClearance->GetComponentLocation();
+	const float NudgeAcceleration = 250.0f; // cm/s^2; converted to a mass-scaled impulse below.
+	bool bAppliedNudge = false;
+	for (const FOverlapResult& Overlap : Overlaps)
+	{
+		UPrimitiveComponent* Primitive = Overlap.GetComponent();
+		AActor* OverlappingActor = Overlap.GetActor();
+		if (!Primitive || !OverlappingActor)
+		{
+			continue;
+		}
+
+		if (OverlappingActor->IsA<APawn>())
+		{
+			continue;
+		}
+
+		if (Primitive->Mobility != EComponentMobility::Movable || !Primitive->IsSimulatingPhysics())
+		{
+			continue;
+		}
+
+		if (bCanNudgeThisFrame && DeltaSeconds > 0.0f)
+		{
+			FVector Direction = (Primitive->Bounds.Origin - FieldOrigin).GetSafeNormal();
+			if (Direction.IsNearlyZero())
+			{
+				Direction = FVector::UpVector;
+			}
+			const float MassKg = FMath::Max(Primitive->GetMass(), 0.01f);
+			Primitive->AddImpulse(Direction * MassKg * NudgeAcceleration * DeltaSeconds, NAME_None, false);
+			bAppliedNudge = true;
+		}
+	}
+
+	if (bAppliedNudge)
+	{
+		LastObstacleNudgeFrame = GFrameCounter;
+	}
+
+	// Any overlap holds the morph. Dynamic bodies were nudged above; static geometry
+	// and pawns remain hard blockers until the full swept volume clears.
+	return false;
+}
+
+void ATemporalEntity::AdvancePrototypeMotion(const float DeltaSeconds)
+{
+	if (PrototypeMotionVelocity.IsNearlyZero() || !GetWorld())
+	{
+		return;
+	}
+
+	const FVector Start = GetActorLocation();
+	PrototypeMotionVelocity += FVector(0.0f, 0.0f, -980.0f) * DeltaSeconds;
+	const FVector End = Start + PrototypeMotionVelocity * DeltaSeconds;
+	UStaticMeshComponent* ActiveComponent = FormToComponent(ActiveForm, PastForm, PresentForm, FutureForm);
+	if (ActiveComponent && ActiveComponent->GetStaticMesh())
+	{
+		FCollisionObjectQueryParams ObjectTypes;
+		ObjectTypes.AddObjectTypesToQuery(ECC_WorldStatic);
+		ObjectTypes.AddObjectTypesToQuery(ECC_WorldDynamic);
+		ObjectTypes.AddObjectTypesToQuery(ECC_PhysicsBody);
+		ObjectTypes.AddObjectTypesToQuery(ECC_Pawn);
+		FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(TemporalKinematicMotion), false, this);
+		FHitResult Hit;
+		const FCollisionShape Shape = FCollisionShape::MakeBox(ActiveComponent->Bounds.BoxExtent);
+		if (GetWorld()->SweepSingleByObjectType(Hit, Start, End, FQuat::Identity, ObjectTypes, Shape, QueryParams))
+		{
+			const float SafeTime = FMath::Max(0.0f, Hit.Time - 0.01f);
+			SetActorLocation(FMath::Lerp(Start, End, SafeTime), false, nullptr, ETeleportType::None);
+			const float SurfaceDamping = FVector::DotProduct(Hit.ImpactNormal, FVector::UpVector) > 0.7f ? 0.96f : 0.55f;
+			PrototypeMotionVelocity = FVector::VectorPlaneProject(PrototypeMotionVelocity, Hit.ImpactNormal) * SurfaceDamping;
+		}
+		else
+		{
+			SetActorLocation(End, false, nullptr, ETeleportType::None);
+		}
+	}
+	else
+	{
+		SetActorLocation(End, false, nullptr, ETeleportType::None);
+	}
+
+	PrototypeMotionVelocity *= FMath::Exp(-0.12f * DeltaSeconds);
+	if (PrototypeMotionVelocity.SizeSquared() < FMath::Square(5.0f))
+	{
+		PrototypeMotionVelocity = FVector::ZeroVector;
+	}
 }
 
 void ATemporalEntity::ApplyResolvedTCL(const FResolvedTCL& Resolved)

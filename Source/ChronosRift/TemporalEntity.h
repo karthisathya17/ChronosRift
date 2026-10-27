@@ -28,19 +28,19 @@ struct FTemporalFormSnapshot
 {
 	GENERATED_BODY()
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	bool bValid = false;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	FTransform WorldTransform = FTransform::Identity;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	FVector LinearVelocity = FVector::ZeroVector;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	FVector AngularVelocityRadians = FVector::ZeroVector;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chronos Rift|Temporal", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	UPROPERTY(SaveGame, EditAnywhere, BlueprintReadWrite, Category = "Chronos Rift|Temporal", meta = (ClampMin = "0.0", ClampMax = "1.0"))
 	float HealthFraction = 1.0f;
 };
 
@@ -49,16 +49,16 @@ struct FTemporalHistorySample
 {
 	GENERATED_BODY()
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
 	double TimeSeconds = 0.0;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
 	FTransform WorldTransform = FTransform::Identity;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
 	FVector LinearVelocity = FVector::ZeroVector;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
 	FVector AngularVelocityRadians = FVector::ZeroVector;
 };
 
@@ -67,13 +67,13 @@ struct FTemporalFormHistory
 {
 	GENERATED_BODY()
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
 	TArray<FTemporalHistorySample> Samples;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
 	int32 NextWriteIndex = 0;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|History")
 	int32 NumValidSamples = 0;
 };
 
@@ -82,23 +82,74 @@ struct FTemporalTransitionAnchor
 {
 	GENERATED_BODY()
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	bool bValid = false;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	ETemporalForm SourceForm = ETemporalForm::Present;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	ETemporalForm DestinationForm = ETemporalForm::Present;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	float TCL = 0.0f;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	double RecordingTimeSeconds = 0.0;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal")
 	FTemporalHistorySample HandoffSample;
+};
+
+USTRUCT(BlueprintType)
+struct FTemporalEntityPersistentState
+{
+	GENERATED_BODY()
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	FGuid EntityId;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	FTransform WorldTransform = FTransform::Identity;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	float TemporalCharge = 0.0f;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	ETemporalForm ActiveForm = ETemporalForm::Present;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	bool bIsAnchored = false;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	ETemporalBlockReason LastBlockReason = ETemporalBlockReason::None;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	TMap<FName, float> PuzzleVariables;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	TArray<FTemporalFormSnapshot> FormSnapshots;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	TArray<FTemporalFormHistory> FormHistories;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	FTemporalTransitionAnchor LastTransitionAnchor;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	double HistoryClockSeconds = 0.0;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	float HistorySampleAccumulator = 0.0f;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	FVector PrototypeMotionVelocity = FVector::ZeroVector;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	bool bHasVolatileReturnState = false;
+
+	UPROPERTY(SaveGame, VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Save")
+	float VolatileReturnTCL = 0.0f;
 };
 
 /** Stable actor identity with authored Past/Present/Future representations.
@@ -136,6 +187,16 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Temporal")
 	bool IsAnchored() const { return bIsAnchored; }
+	bool HasVolatileReturnState() const { return bHasVolatileReturnState; }
+	float GetVolatileReturnTCL() const { return VolatileReturnTCL; }
+	void BeginVolatileFieldChange(float BaselineTCL);
+	void ClearVolatileFieldChange();
+
+	/** Conservative bounds check used to delay volatile field-exit morphs around the player. */
+	bool IsOverlappingActorBounds(const AActor* OtherActor) const;
+
+	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|Motion")
+	void LaunchPrototypeMotion(FVector WorldVelocity);
 
 	/** Read an interpolated sample by age (0 = newest), without reversing Chaos simulation. */
 	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|History")
@@ -150,6 +211,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Chronos Rift|History")
 	float GetAvailableHistorySeconds(ETemporalForm Form) const;
 
+	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Motion")
+	float GetPrototypeMotionSpeed() const { return PrototypeMotionVelocity.Size(); }
+
 	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|History")
 	bool BeginHistoryReplay();
 
@@ -158,6 +222,12 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|History")
 	void EndHistoryReplay(bool bInheritRecordedVelocity = true);
+
+	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|Save")
+	void ExportPersistentState(FTemporalEntityPersistentState& OutState) const;
+
+	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|Save")
+	bool RestorePersistentState(const FTemporalEntityPersistentState& State);
 
 	UFUNCTION(BlueprintPure, Category = "Chronos Rift|History")
 	bool IsHistoryReplayActive() const { return bHistoryReplayActive; }
@@ -259,13 +329,14 @@ private:
 	static FResolvedTCL ResolveTCL(float TCL);
 	static int32 FormToIndex(ETemporalForm Form);
 	static UStaticMeshComponent* FormToComponent(ETemporalForm Form, UStaticMeshComponent* Past, UStaticMeshComponent* Present, UStaticMeshComponent* Future);
-	bool IsTransitionVolumeClear() const;
+	bool CheckTransitionVolumeAndNudgeDynamicBodies();
 	void ApplyResolvedTCL(const FResolvedTCL& Resolved);
 	void ApplyFormVisuals(const FResolvedTCL& Resolved);
 	void SetActiveCollision(ETemporalForm Form);
 	void SaveFormSnapshot(ETemporalForm Form);
 	void RestoreFormSnapshot(ETemporalForm Form);
 	void CaptureTransitionAnchor(ETemporalForm SourceForm, ETemporalForm DestinationForm);
+	void AdvancePrototypeMotion(float DeltaSeconds);
 	void InitializeHistoryBuffers();
 	void RecordHistorySample(ETemporalForm Form, double TimeSeconds);
 	bool GetHistorySampleAtTime(ETemporalForm Form, double TargetTimeSeconds, FTemporalHistorySample& OutSample) const;
@@ -284,4 +355,8 @@ private:
 	bool bActorCollisionWasEnabled = true;
 	ETemporalForm HistoryReplayForm = ETemporalForm::Present;
 	FTemporalHistorySample LastHistoryReplaySample;
+	uint64 LastObstacleNudgeFrame = MAX_uint64;
+	FVector PrototypeMotionVelocity = FVector::ZeroVector;
+	bool bHasVolatileReturnState = false;
+	float VolatileReturnTCL = 0.0f;
 };

@@ -6,6 +6,7 @@
 			"ChronosRiftGameMode.gen.cpp.obj",
 			"ChronosRiftHUD.gen.cpp.obj",
 			"ChronosRiftPlayerController.gen.cpp.obj",
+			"ChronosRiftSaveGame.gen.cpp.obj",
 			"TemporalEntity.gen.cpp.obj"
 		]
 	}

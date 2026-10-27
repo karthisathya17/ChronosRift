@@ -3,4 +3,5 @@
 #include "C:/Users/karth/Desktop/Project/ChronosRift/Intermediate/Build/Win64/UnrealEditor/Inc/ChronosRift/UHT/ChronosRiftGameMode.gen.cpp"
 #include "C:/Users/karth/Desktop/Project/ChronosRift/Intermediate/Build/Win64/UnrealEditor/Inc/ChronosRift/UHT/ChronosRiftHUD.gen.cpp"
 #include "C:/Users/karth/Desktop/Project/ChronosRift/Intermediate/Build/Win64/UnrealEditor/Inc/ChronosRift/UHT/ChronosRiftPlayerController.gen.cpp"
+#include "C:/Users/karth/Desktop/Project/ChronosRift/Intermediate/Build/Win64/UnrealEditor/Inc/ChronosRift/UHT/ChronosRiftSaveGame.gen.cpp"
 #include "C:/Users/karth/Desktop/Project/ChronosRift/Intermediate/Build/Win64/UnrealEditor/Inc/ChronosRift/UHT/TemporalEntity.gen.cpp"

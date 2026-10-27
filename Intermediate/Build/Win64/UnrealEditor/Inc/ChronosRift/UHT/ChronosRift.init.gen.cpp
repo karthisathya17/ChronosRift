@@ -18,13 +18,13 @@ static_assert(!UE_WITH_CONSTINIT_UOBJECT, "This generated code can only be compi
 			nullptr,
 			0,
 			PKG_CompiledIn | 0x00000000,
-			0x5E67E001,
-			0x666A5ABE,
+			0x082F6BAA,
+			0xF36CC6BF,
 			METADATA_PARAMS(0, nullptr)
 		};
 		UECodeGen_Private::ConstructUPackage(Z_Registration_Info_UPackage__Script_ChronosRift.OuterSingleton, PackageParams);
 	}
 	return Z_Registration_Info_UPackage__Script_ChronosRift.OuterSingleton;
 }
-static FRegisterCompiledInInfo Z_CompiledInDeferPackage_UPackage__Script_ChronosRift(Z_Construct_UPackage__Script_ChronosRift, TEXT("/Script/ChronosRift"), Z_Registration_Info_UPackage__Script_ChronosRift, CONSTRUCT_RELOAD_VERSION_INFO(FPackageReloadVersionInfo, 0x5E67E001, 0x666A5ABE));
+static FRegisterCompiledInInfo Z_CompiledInDeferPackage_UPackage__Script_ChronosRift(Z_Construct_UPackage__Script_ChronosRift, TEXT("/Script/ChronosRift"), Z_Registration_Info_UPackage__Script_ChronosRift, CONSTRUCT_RELOAD_VERSION_INFO(FPackageReloadVersionInfo, 0x082F6BAA, 0xF36CC6BF));
 PRAGMA_ENABLE_DEPRECATION_WARNINGS

@@ -77,3 +77,48 @@
 - Added base-anchor-aware form component offsets to the preview setup so the Sphere, Cylinder, and Cube stand on the plinth through morphing.
 - Disabled active-form collision during the visual transition window; the clearance query remains responsible for holding forward TCL at a blocked transition.
 - The preview map now includes a PlayerStart and uses manual input. Its final run remains deferred until the Phase 1 preview checkpoint.
+- Defined a provisional Windows PC profile at 1080p/Medium/60 FPS, an 8 GiB process budget, and a 50 MiB history cap for 15 active entities. Representative CPU/GPU hardware will be recorded at the final gate.
+- Added a 1000 cm cyan debug targeting radius and changed focus from the first level entity to the nearest temporal entity inside the radius.
+
+## 2026-10-26 — Prototype save/load
+
+- Added a SaveGame payload for SPTE IDs, TCL/form, anchor and block state, puzzle variables, per-form snapshots/history, transition hand-off data, and the player's transform/anchor charges.
+- Added F5 save and F9 load controls for the Phase 1 slot.
+- Serialization and restore logic are implemented in source. Save/load has not yet been exercised in the editor; entity IDs absent from the loaded level are skipped.
+- Sanitized restored history buffer capacities and ring indices; incompatible buffer sizes are reset safely rather than indexing stale data.
+- Disrupting an anchor always clears it; the refunded charge remains capped at the three-charge inventory maximum.
+- Rebuilt `ChronosRiftEditor Win64 Development` successfully after these changes. Runtime save/load and anchor flows remain pending the agreed Phase 1 preview/validation pass.
+
+## 2026-10-26 — Volatile field-exit safety
+
+- Track entities whose TCL changes through the player controller.
+- When a tracked entity leaves the 1000 cm temporal-field radius, request a return to Present (TCL 0). Anchored entities are excluded.
+- Delay the return while the active form's bounds overlap the player's bounds; do not move or push the player during reversion.
+- Keep the return pending when the entity's forward transition clearance is blocked, retrying after the obstruction clears.
+- Restored unanchored entities are re-registered for field-exit handling after F9 load.
+- The bounds check is conservative and does not yet account for ropes, climbers, or other attachments. Runtime behavior remains pending the Phase 1 preview; the Unreal Editor C++ target builds successfully with this slice.
+
+## 2026-10-26 — Morph obstruction response
+
+- The swept-volume gate now checks the full forward TCL segment, so direct TCL changes cannot skip a Past/Present or Present/Future clearance band.
+- Overlapping simulated physics props receive a mass-scaled outward impulse, capped to one nudge per entity per frame and initialized to 250 cm/s² acceleration.
+- Morph progress remains held while any overlap remains. Static geometry and pawns are never pushed.
+- This is a conservative first pass: impulse direction/magnitude and obstruction recovery need in-editor tuning. The Unreal Editor C++ target builds successfully; runtime validation is still deferred to the Phase 1 preview.
+
+## 2026-10-26 — Kinematic launcher motion slice
+
+- Added H to launch the focused SPTE away from the player with a small upward component.
+- Added swept kinematic motion with gravity, collision-plane sliding, and light floor damping. This keeps the actor root transform and its history samples aligned without reverse-stepping Chaos.
+- Motion velocity is included in SaveGame state and history samples. Releasing R applies the negative sampled velocity as specified by the temporal exit rule.
+- The editor target builds successfully. The Kinetic Launcher graybox and actual motion/contact behavior remain pending the Phase 1 preview validation.
+- Assigned Unreal's built-in flying DefaultPawn in the prototype GameMode and added WASD, mouse-look, Space, and Ctrl input mappings for room navigation.
+- Anchoring now clears the volatile return marker; save/load persists the field-entry TCL so volatile edits restore the correct initial form (for example, Future collapsed bridge → Present bridge → Future collapsed bridge after safe exit).
+
+## 2026-10-26 — Phase 1 graybox map
+
+- Added a repeatable Unreal Python generator and created `/Game/Maps/Phase1Graybox` through the PythonScript commandlet.
+- The map contains three bays: the Future collapsed bridge with separated ledges, the Past seed with an overhead movable physics boulder, and the H/R kinetic launcher station.
+- Added the built-in flying DefaultPawn spawn point and bay lighting. The new map is not configured as the startup map, and no gameplay preview was run during generation.
+- Graybox layouts are present; all transition, collision, player-safety, save/load, performance, and usability acceptance checks remain pending the Phase 1 validation pass.
+- Added amber HUD feedback for blocked transition clearance and a prototype motion-speed readout for launcher inspection.
+- Added aggregate active-entity count, history-buffer MiB, and observed frame time/FPS to support the 15-entity feasibility pass.

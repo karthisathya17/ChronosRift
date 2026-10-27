@@ -15,22 +15,22 @@
 - [x] Past, Present, Future form component slots.
 - [x] TCL clamp, threshold bands, deterministic morph progress, and reversible scrubbing.
 - [x] Per-form transform/velocity snapshots and transition anchor node; form-specific mutation payloads still need definition and implementation.
-- [ ] Debug visualization for field radius, active form, TCL, progress, and blocked state.
+- [x] Debug visualization for field radius, active form, TCL, progress, and blocked state (source implemented; editor validation pending).
 
 ### P2 — Replay and physics safety
 
 - [x] Fixed-rate per-form history ring buffer (30 seconds at 30 Hz initial target).
 - [x] Wire per-form history sampling/interpolation into a hold-to-rewind replay API without reverse-stepping Chaos. Runtime behavior and release-velocity handling still need preview validation.
-- [ ] Safe collision hand-off and swept destination volume check.
-- [ ] Dynamic obstacle displacement based on morph progress; immovable obstacle hard stop.
-- [ ] Volatile field-exit reversion with player/attachment overlap protection.
-- [ ] Anchor and Disruptor Pulse. Initial prototype cap is 3 active charges; disruption refunds the charge.
+- [x] Swept destination clearance query and forward-entry blocking in source; collision hand-off still needs preview validation.
+- [x] Bounded outward nudge for overlapping simulated physics props; all overlaps hold progress until the swept volume clears. Runtime tuning and immovable obstacle validation remain pending.
+- [x] Volatile field-exit reversion to the recorded field-entry TCL, with conservative player-bounds overlap delay in source; runtime behavior still needs preview validation. Attachment-specific protection remains open.
+- [x] Anchor and Disruptor Pulse source controls. Initial cap is 3 charges; disruption refunds up to the cap. Runtime interaction still needs preview validation.
 
 ### P3 — Graybox rooms
 
-- [ ] **Collapsed Span:** Future-state collapsed bridge maps to Present intact bridge; safe collision hand-off; volatile collapse after exit; anchored persistence.
-- [ ] **Sapling Lift:** Seed grows to tree along a surface normal; blocked by overhead boulder; clear feedback and recoverable retry.
-- [ ] **Kinetic Launcher:** record, rewind, release; document velocity sign convention; test player movement and contact handling.
+- [x] **Collapsed Span graybox layout:** Future-state bridge SPTE, separated ledges, and ravine floor are in `/Game/Maps/Phase1Graybox`. Reversion/anchor gameplay acceptance remains pending.
+- [x] **Sapling Lift graybox layout:** Past seed SPTE and movable overhead physics boulder are in `/Game/Maps/Phase1Graybox`. Collision response, feedback, and retry behavior remain pending runtime validation.
+- [x] **Kinetic Launcher graybox layout:** launcher SPTE station is in `/Game/Maps/Phase1Graybox`; H launch and R rewind/release controls are implemented. Contact playtest remains pending.
 
 ### P4 — Feasibility gate
 
@@ -59,7 +59,7 @@
 
 ## Open decisions before code freeze
 
-1. Exact collision-safe field-exit behavior.
+1. Attachment/rope safety when volatile state reverts; player-bounds delay is implemented as the initial policy.
 2. Whether default-reset child forms regenerate on every re-growth or resume if the same TCL branch is revisited.
 3. Velocity sign convention for replay release and how moving platforms/contacts reconcile.
 4. Representative CPU/GPU for the 1080p/60 baseline and whether 120 FPS is a stretch profile only.

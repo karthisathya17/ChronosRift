@@ -35,6 +35,21 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Debug")
 	float GetTemporalFieldRadius() const { return TemporalFieldRadius; }
 
+	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Debug")
+	int32 GetActiveTemporalEntityCount() const { return ActiveTemporalEntityCount; }
+
+	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Debug")
+	int64 GetTotalTemporalHistoryBytes() const { return TotalTemporalHistoryBytes; }
+
+	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Debug")
+	float GetObservedFrameTimeMilliseconds() const { return ObservedFrameTimeMilliseconds; }
+
+	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|Save")
+	bool SavePrototypeGame();
+
+	UFUNCTION(BlueprintCallable, Category = "Chronos Rift|Save")
+	bool LoadPrototypeGame();
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -52,12 +67,20 @@ private:
 	void AdjustTemporalReplay(float AxisValue);
 	void ApplyChronAnchor();
 	void DisruptChronAnchor();
+	void SavePrototypeGameInput();
+	void LoadPrototypeGameInput();
+	void LaunchFocusedEntity();
 	void FindFocusedTemporalEntity();
+	void UpdateVolatileEntityExit(const FVector& FieldCenter);
 
 	TWeakObjectPtr<ATemporalEntity> FocusedTemporalEntity;
+	TMap<FGuid, TWeakObjectPtr<ATemporalEntity>> VolatileEntities;
 	float TemporalChargeInput = 0.0f;
 	float TemporalReplayInput = 0.0f;
 	float ReplaySecondsPerSecond = 1.0f;
+	int32 ActiveTemporalEntityCount = 0;
+	int64 TotalTemporalHistoryBytes = 0;
+	float ObservedFrameTimeMilliseconds = 0.0f;
 	int32 ChronAnchorCharges = 3;
 	static constexpr int32 MaxChronAnchorCharges = 3;
 };

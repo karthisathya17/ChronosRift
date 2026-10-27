@@ -69,14 +69,15 @@ Initial transfer policy for Seed → Tree:
 - Do not reverse-step the physics solver. Replay sampled state, interpolate for display, and reconcile collision using a defined policy.
 - Each form has a distinct history. A child form starts at its birth/transition node; it does not inherit the parent's unrelated motion history.
 - Re-crossing a form threshold restores the saved outgoing form payload. Regeneration of the child form is allowed only for entities marked with the default-reset policy; deep-history puzzle entities restore their cached child payload.
+- Prototype motion can be launched with H; it uses swept kinematic movement with gravity and collision sliding so actor transforms and history remain on the same SPTE. Releasing R applies the negative of the sampled linear/angular velocity (`v_world = -v_temporal`). This is a prototype convention pending launcher playtest.
 
 ## 6. Collision policy
 
 - Preflight the full swept volume before entering a morph band.
 - During morph, keep collision in one of three explicit modes: source-form collision, destination-form collision after a safe hand-off, or a tested simplified proxy. Do not let visual interpolation imply undefined collision interpolation.
-- If a dynamic obstacle enters during growth, displacement must be based on morph progress and have bounded speed/impulse so pause/reverse behavior is predictable.
+- If a simulated physics obstacle overlaps the swept volume, apply at most one mass-scaled outward nudge per entity per frame (initial acceleration 250 cm/s²), then hold TCL until the full volume clears. Static geometry and pawns are hard blockers. Runtime tuning and pause/reverse behavior still require validation.
 - If immovable geometry blocks growth, pause TCL at the current progress and let the player reverse or clear the path.
-- On field exit, volatile state reverts only after checking player and attachment safety. Define a safe displacement or delayed transition when reversion would overlap the player.
+- On first successful manipulation by a field, record the entity's field-entry TCL as its volatile return value. On field exit, restore that value only after the entity leaves the field and its active-form bounds no longer overlap the player's bounds. This preserves the chamber rule that a Future collapsed bridge returns to Future after the player leaves, while a Past seed returns to Past. Reversion is delayed rather than displacing the player. If a forward transition is blocked by the swept-volume check, keep it pending and retry while the entity remains outside the field. Anchoring clears the volatile return value and persists the current state. Attachment-specific overlap protection remains to be designed.
 
 ## 7. Anchors
 

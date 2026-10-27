@@ -25,9 +25,14 @@
             "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\chronosriftplayercontroller.gen.cpp",
             "c:\\users\\karth\\desktop\\project\\chronosrift\\source\\chronosrift\\chronosriftplayercontroller.h",
             "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\chronosriftplayercontroller.generated.h",
-            "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\temporalentity.gen.cpp",
+            "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\chronosriftsavegame.gen.cpp",
+            "c:\\users\\karth\\desktop\\project\\chronosrift\\source\\chronosrift\\chronosriftsavegame.h",
+            "c:\\users\\ue_5.8\\engine\\source\\runtime\\engine\\classes\\gameframework\\savegame.h",
+            "c:\\users\\ue_5.8\\engine\\intermediate\\build\\win64\\unrealeditor\\inc\\engine\\uht\\savegame.generated.h",
             "c:\\users\\karth\\desktop\\project\\chronosrift\\source\\chronosrift\\temporalentity.h",
-            "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\temporalentity.generated.h"
+            "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\temporalentity.generated.h",
+            "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\chronosriftsavegame.generated.h",
+            "c:\\users\\karth\\desktop\\project\\chronosrift\\intermediate\\build\\win64\\unrealeditor\\inc\\chronosrift\\uht\\temporalentity.gen.cpp"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
