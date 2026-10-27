@@ -32,11 +32,20 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Temporal")
 	int32 GetChronAnchorCharges() const { return ChronAnchorCharges; }
 
+	UFUNCTION(BlueprintPure, Category = "Chronos Rift|Debug")
+	float GetTemporalFieldRadius() const { return TemporalFieldRadius; }
+
 protected:
 	virtual void BeginPlay() override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chronos Rift|Temporal", meta = (ClampMin = "0.01", ClampMax = "2.0"))
 	float TemporalChargeUnitsPerSecond = 0.5f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chronos Rift|Temporal Field", meta = (ClampMin = "100.0", ClampMax = "3000.0"))
+	float TemporalFieldRadius = 1000.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chronos Rift|Temporal Field")
+	bool bDrawTemporalFieldDebug = true;
 
 private:
 	void AdjustTemporalCharge(float AxisValue);

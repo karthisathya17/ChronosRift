@@ -1,6 +1,7 @@
 #include "ChronosRiftPlayerController.h"
 
 #include "EngineUtils.h"
+#include "DrawDebugHelpers.h"
 #include "TemporalEntity.h"
 
 AChronosRiftPlayerController::AChronosRiftPlayerController()
@@ -17,9 +18,17 @@ void AChronosRiftPlayerController::BeginPlay()
 void AChronosRiftPlayerController::PlayerTick(const float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
-	if (!FocusedTemporalEntity.IsValid())
+	const TWeakObjectPtr<ATemporalEntity> PreviousTarget = FocusedTemporalEntity;
+	FindFocusedTemporalEntity();
+	if (PreviousTarget.IsValid() && PreviousTarget != FocusedTemporalEntity && PreviousTarget->IsHistoryReplayActive())
 	{
-		FindFocusedTemporalEntity();
+		PreviousTarget->EndHistoryReplay(true);
+	}
+
+	if (bDrawTemporalFieldDebug && GetWorld())
+	{
+		const FVector FieldCenter = GetPawn() ? GetPawn()->GetActorLocation() : GetFocalLocation();
+		DrawDebugSphere(GetWorld(), FieldCenter, TemporalFieldRadius, 32, FColor::Cyan, false, 0.0f, 0, 1.5f);
 	}
 
 	if (FocusedTemporalEntity.IsValid())
@@ -106,9 +115,18 @@ void AChronosRiftPlayerController::FindFocusedTemporalEntity()
 		return;
 	}
 
+	const FVector FieldCenter = GetPawn() ? GetPawn()->GetActorLocation() : GetFocalLocation();
+	const float RadiusSquared = FMath::Square(TemporalFieldRadius);
+	float ClosestDistanceSquared = RadiusSquared;
+	ATemporalEntity* ClosestEntity = nullptr;
 	for (TActorIterator<ATemporalEntity> It(GetWorld()); It; ++It)
 	{
-		FocusedTemporalEntity = *It;
-		return;
+		const float DistanceSquared = FVector::DistSquared(FieldCenter, It->GetActorLocation());
+		if (DistanceSquared <= ClosestDistanceSquared)
+		{
+			ClosestDistanceSquared = DistanceSquared;
+			ClosestEntity = *It;
+		}
 	}
+	FocusedTemporalEntity = ClosestEntity;
 }
