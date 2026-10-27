@@ -258,6 +258,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal|Forms")
 	TObjectPtr<UStaticMeshComponent> FutureForm;
 
+	/** Simple blocking proxy used while authored form colliders are disabled during morph. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal|Collision")
+	TObjectPtr<UBoxComponent> MorphCollisionProxy;
+
 	/** Designer-sized clearance volume covering the largest form and its growth path. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chronos Rift|Temporal|Collision")
 	TObjectPtr<UBoxComponent> TransitionClearance;
@@ -332,6 +336,7 @@ private:
 	bool CheckTransitionVolumeAndNudgeDynamicBodies();
 	void ApplyResolvedTCL(const FResolvedTCL& Resolved);
 	void ApplyFormVisuals(const FResolvedTCL& Resolved);
+	void UpdateMorphCollisionProxy();
 	void SetActiveCollision(ETemporalForm Form);
 	void SaveFormSnapshot(ETemporalForm Form);
 	void RestoreFormSnapshot(ETemporalForm Form);

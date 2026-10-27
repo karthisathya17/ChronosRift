@@ -21,9 +21,9 @@
 
 - [x] Fixed-rate per-form history ring buffer (30 seconds at 30 Hz initial target).
 - [x] Wire per-form history sampling/interpolation into a hold-to-rewind replay API without reverse-stepping Chaos. Runtime behavior and release-velocity handling still need preview validation.
-- [x] Swept destination clearance query and forward-entry blocking in source; collision hand-off still needs preview validation.
+- [x] Swept destination clearance query and forward-entry blocking, plus a simplified blocking box proxy during morph while authored colliders are disabled; hand-off behavior still needs preview validation.
 - [x] Bounded outward nudge for overlapping simulated physics props; all overlaps hold progress until the swept volume clears. Runtime tuning and immovable obstacle validation remain pending.
-- [x] Volatile field-exit reversion to the recorded field-entry TCL, with conservative player-bounds overlap delay in source; runtime behavior still needs preview validation. Attachment-specific protection remains open.
+- [x] Volatile field-exit reversion to the recorded field-entry TCL, with proxy-bounds checks during morph and conservative player/entity attachment deferral in source; runtime behavior still needs preview validation. Complex rope/multi-climber cases remain open.
 - [x] Anchor and Disruptor Pulse source controls. Initial cap is 3 charges; disruption refunds up to the cap. Runtime interaction still needs preview validation.
 
 ### P3 — Graybox rooms
@@ -34,6 +34,7 @@
 
 ### P4 — Feasibility gate
 
+- [x] Prepared `/Game/Maps/Phase1Stress` with 15 TCL-cycling SPTEs and per-form history recording; actual profiling still needs a Play-in-Editor run.
 - [ ] Stress test 15 temporal objects at once; profile CPU/GPU, physics, memory, and frame-time spikes.
 - [ ] Verify buffer memory ≤50 MB for that defined case.
 - [ ] Test save/load during each form, transition band, rewind, blocked state, and anchored state.
@@ -59,7 +60,7 @@
 
 ## Open decisions before code freeze
 
-1. Attachment/rope safety when volatile state reverts; player-bounds delay is implemented as the initial policy.
+1. Complex attachment/rope safety when volatile state reverts; source now defers for overlapping proxy bounds and direct player/entity attachment, but rope and multi-climber behavior needs runtime policy and validation.
 2. Whether default-reset child forms regenerate on every re-growth or resume if the same TCL branch is revisited.
 3. Velocity sign convention for replay release and how moving platforms/contacts reconcile.
 4. Representative CPU/GPU for the 1080p/60 baseline and whether 120 FPS is a stretch profile only.

@@ -42,6 +42,13 @@ ATemporalEntity::ATemporalEntity()
 	FutureForm->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	FutureForm->SetSimulatePhysics(false);
 
+	MorphCollisionProxy = CreateDefaultSubobject<UBoxComponent>(TEXT("MorphCollisionProxy"));
+	MorphCollisionProxy->SetupAttachment(SceneRoot);
+	MorphCollisionProxy->SetBoxExtent(FVector(20.0f));
+	MorphCollisionProxy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	MorphCollisionProxy->SetCollisionResponseToAllChannels(ECR_Block);
+	MorphCollisionProxy->SetGenerateOverlapEvents(false);
+
 	TransitionClearance = CreateDefaultSubobject<UBoxComponent>(TEXT("TransitionClearance"));
 	TransitionClearance->SetupAttachment(SceneRoot);
 	TransitionClearance->SetBoxExtent(FVector(60.0f, 60.0f, 180.0f));
@@ -240,13 +247,36 @@ bool ATemporalEntity::IsOverlappingActorBounds(const AActor* OtherActor) const
 		return false;
 	}
 
+	// A character attached to the entity (or carrying it) must be allowed to
+	// detach before field-exit reversion. Bounds alone can miss this relationship
+	// when a climber hangs beyond the entity's current collision volume.
+	if (OtherActor->IsAttachedTo(this) || IsAttachedTo(OtherActor))
+	{
+		return true;
+	}
+
+	const FBox OtherBounds = OtherActor->GetComponentsBoundingBox(true);
+	if (!OtherBounds.IsValid)
+	{
+		return false;
+	}
+
+	// During morph the active authored mesh may be scaled to a fraction of its
+	// normal size. Use the actual proxy collision bounds that cover the visible
+	// source/destination forms so safe-exit checks do not undercount the volume.
+	if (MorphProgress > 0.0f && MorphCollisionProxy
+		&& MorphCollisionProxy->GetCollisionEnabled() != ECollisionEnabled::NoCollision)
+	{
+		return MorphCollisionProxy->Bounds.GetBox().Intersect(OtherBounds);
+	}
+
 	const UStaticMeshComponent* ActiveComponent = FormToComponent(ActiveForm, PastForm, PresentForm, FutureForm);
 	if (!ActiveComponent || !ActiveComponent->GetStaticMesh())
 	{
 		return false;
 	}
 
-	return ActiveComponent->Bounds.GetBox().Intersect(OtherActor->GetComponentsBoundingBox(true));
+	return ActiveComponent->Bounds.GetBox().Intersect(OtherBounds);
 }
 
 bool ATemporalEntity::GetHistorySample(
@@ -773,6 +803,11 @@ void ATemporalEntity::ApplyResolvedTCL(const FResolvedTCL& Resolved)
 	ApplyFormVisuals(Resolved);
 	if (Resolved.bInTransition)
 	{
+		UpdateMorphCollisionProxy();
+		if (MorphCollisionProxy)
+		{
+			MorphCollisionProxy->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		}
 		for (UStaticMeshComponent* Component : { PastForm, PresentForm, FutureForm })
 		{
 			if (Component)
@@ -841,6 +876,10 @@ void ATemporalEntity::ApplyFormVisuals(const FResolvedTCL& Resolved)
 
 void ATemporalEntity::SetActiveCollision(const ETemporalForm Form)
 {
+	if (MorphCollisionProxy)
+	{
+		MorphCollisionProxy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	}
 	for (const ETemporalForm Candidate : { ETemporalForm::Past, ETemporalForm::Present, ETemporalForm::Future })
 	{
 		if (UStaticMeshComponent* Component = FormToComponent(Candidate, PastForm, PresentForm, FutureForm))
@@ -848,6 +887,40 @@ void ATemporalEntity::SetActiveCollision(const ETemporalForm Form)
 			Component->SetCollisionEnabled(Candidate == Form ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 		}
 	}
+}
+
+void ATemporalEntity::UpdateMorphCollisionProxy()
+{
+	if (!MorphCollisionProxy)
+	{
+		return;
+	}
+
+	FBox CombinedBounds(ForceInit);
+	for (UStaticMeshComponent* Component : { PastForm, PresentForm, FutureForm })
+	{
+		if (!Component || !Component->IsVisible() || !Component->GetStaticMesh())
+		{
+			continue;
+		}
+
+		CombinedBounds += Component->GetStaticMesh()->GetBoundingBox().TransformBy(Component->GetRelativeTransform());
+	}
+
+	if (!CombinedBounds.IsValid)
+	{
+		MorphCollisionProxy->SetRelativeLocation(FVector::ZeroVector, false);
+		MorphCollisionProxy->SetBoxExtent(FVector(20.0f));
+		return;
+	}
+
+	const FVector Center = (CombinedBounds.Min + CombinedBounds.Max) * 0.5f;
+	const FVector Extent = (CombinedBounds.Max - CombinedBounds.Min) * 0.5f;
+	MorphCollisionProxy->SetRelativeLocation(Center, false);
+	MorphCollisionProxy->SetBoxExtent(FVector(
+		FMath::Max(Extent.X, 10.0f),
+		FMath::Max(Extent.Y, 10.0f),
+		FMath::Max(Extent.Z, 10.0f)));
 }
 
 void ATemporalEntity::SaveFormSnapshot(const ETemporalForm Form)

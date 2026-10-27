@@ -122,3 +122,16 @@
 - Graybox layouts are present; all transition, collision, player-safety, save/load, performance, and usability acceptance checks remain pending the Phase 1 validation pass.
 - Added amber HUD feedback for blocked transition clearance and a prototype motion-speed readout for launcher inspection.
 - Added aggregate active-entity count, history-buffer MiB, and observed frame time/FPS to support the 15-entity feasibility pass.
+- Added a TCL-driven box collision proxy enclosing visible source/destination bounds during morph; stable forms return to their authored mesh collider.
+
+## 2026-10-26 — 15-entity stress scene preparation
+
+- Added `Scripts/create_phase1_stress_map.py` and generated `/Game/Maps/Phase1Stress` with 15 SPTEs in a 5×3 grid.
+- Each entity cycles TCL across the full range while writing the per-form history rings, providing a repeatable load scene for the target 1080p/60 profile.
+- The HUD reports entity count, aggregate history memory, and frame time/FPS. Performance measurements remain pending the later preview/profile run.
+
+## 2026-10-26 — Volatile exit guard hardening
+
+- Field-exit overlap checks now use the morph collision proxy bounds while a form transition is active, avoiding reliance on the fractionally scaled active mesh.
+- Reversion also waits while the player and entity are directly attached in either direction, covering basic climbing and carrying relationships without applying displacement impulses.
+- Complex rope components and multiple-climber cases remain unresolved and require runtime validation. No map was opened and PIE was not started, per the agreed Phase 1 preview timing.
