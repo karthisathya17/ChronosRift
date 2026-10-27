@@ -1,12 +1,9 @@
-# Unreal-generated files: keep source and authored project content only.
+# Unreal Engine generated build output, caches, and local editor state.
 Binaries/
+Build/
 DerivedDataCache/
 Intermediate/
 Saved/
-.vs/
-.idea/
-
-# Build and editor-local files.
 *.sln
 *.suo
 *.opensdf
@@ -15,8 +12,14 @@ Saved/
 *.VC.VC.opendb
 *.user
 *.userprefs
+*.log
 
-# OS noise.
+# IDE and operating-system noise.
+.vs/
+.idea/
+.vscode/
+*.xcodeproj/
+*.xcworkspace/
 Thumbs.db
 Desktop.ini
 .DS_Store
