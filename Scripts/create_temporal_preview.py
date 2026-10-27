@@ -36,10 +36,10 @@ pedestal.get_editor_property("static_mesh_component").set_static_mesh(cube)
 entity_class = unreal.load_class(None, "/Script/ChronosRift.TemporalEntity")
 if not entity_class:
     raise RuntimeError("ATemporalEntity was not loaded from the ChronosRift module")
-entity = editor.spawn_actor_from_class(entity_class, unreal.Vector(0, 0, 75), unreal.Rotator(0, 0, 0))
+entity = editor.spawn_actor_from_class(entity_class, unreal.Vector(0, 0, 50), unreal.Rotator(0, 0, 0))
 entity.set_actor_label("SPTE — TCL Morph Preview")
 entity.set_editor_property("temporal_charge", -1.0)
-entity.set_editor_property("b_auto_cycle_tcl", True)
+entity.set_editor_property("b_auto_cycle_tcl", False)
 entity.set_editor_property("demo_one_way_seconds", 4.0)
 
 past = entity.get_editor_property("past_form")
@@ -47,10 +47,13 @@ present = entity.get_editor_property("present_form")
 future = entity.get_editor_property("future_form")
 past.set_static_mesh(sphere)
 past.set_relative_scale3d(unreal.Vector(0.42, 0.42, 0.42))
+past.set_relative_location(unreal.Vector(0, 0, 21))
 present.set_static_mesh(cylinder)
 present.set_relative_scale3d(unreal.Vector(0.5, 0.5, 1.8))
+present.set_relative_location(unreal.Vector(0, 0, 90))
 future.set_static_mesh(cube)
 future.set_relative_scale3d(unreal.Vector(1.0, 1.0, 0.5))
+future.set_relative_location(unreal.Vector(0, 0, 25))
 
 # The clearance box sits above the floor and covers the tree's growth path.
 clearance = entity.get_editor_property("transition_clearance")
@@ -66,6 +69,13 @@ point_component = point.get_component_by_class(unreal.PointLightComponent)
 if point_component:
     point_component.set_editor_property("intensity", 1800.0)
     point_component.set_editor_property("attenuation_radius", 1600.0)
+
+player_start = editor.spawn_actor_from_class(
+	unreal.PlayerStart,
+	unreal.Vector(500, -600, 100),
+	unreal.Rotator(-8, 129, 0),
+)
+player_start.set_actor_label("Preview Player Start")
 
 # Frame the entity when opening the level. The editor viewport API is optional.
 try:

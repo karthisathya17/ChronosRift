@@ -6,7 +6,9 @@
 
 ## Current project check
 
-The ChronosRift project now contains a UE 5.8 `.uproject`, game/editor targets, and a compiled `ATemporalEntity` C++ class. The current implementation provides stable entity identity, Past/Present/Future mesh slots, TCL transition bands, reversible scale-based morph visuals, a clearance-volume query, anchoring hooks, and per-form transform/velocity snapshots. A graybox map, player input, motion-history replay, save/load, and runtime playtest remain outstanding.
+The ChronosRift project now contains a UE 5.8 `.uproject`, game/editor targets, and an `ATemporalEntity` foundation. The code provides stable entity identity, Past/Present/Future mesh slots, TCL transition bands, reversible morph visuals, a clearance-volume query, anchoring hooks, per-form transform/velocity snapshots and transition samples, a fixed-rate history ring with an R-key kinematic rewind API, and a Q/E/F/G prototype controller with a temporal-state HUD. Full collision reconciliation, verified momentum release, complete form-payload restore, graybox chambers, save/load, and the Phase 1 in-editor preview remain outstanding.
+
+Prototype controls: hold **E/Q** to scrub TCL forward/backward, hold **R** to replay the active form's recent motion backward, press **F** to anchor the focused entity, and press **G** to disrupt its anchor and reclaim the charge. Current targeting selects the first temporal entity in the level; a radius-based glove field is still planned.
 
 ## Phase 1 outcome
 

@@ -27,6 +27,8 @@ For Present → Future:
 
 Reverse scrubbing uses the same equation in reverse. Boundary ownership and blocked-input clamping must be identical in code, UI, and tests. TCL is clamped to `[-1, +1]`.
 
+Boundary ownership is half-open at the central thresholds: `-0.5` is Present and `+0.5` is Present. During the visual transition band, collision/form ownership changes at the threshold itself; therefore Past→Present switches at `progress >= 0.5`, while Present→Future switches only when `progress > 0.5`.
+
 ## 3. SPTE ownership
 
 One stable entity ID owns:

@@ -76,16 +76,40 @@ void ATemporalEntity::BeginPlay()
 	}
 
 	FormSnapshots.SetNum(3);
+	InitializeHistoryBuffers();
 	PastFormBaseScale = PastForm ? PastForm->GetRelativeScale3D() : FVector::OneVector;
 	PresentFormBaseScale = PresentForm ? PresentForm->GetRelativeScale3D() : FVector::OneVector;
 	FutureFormBaseScale = FutureForm ? FutureForm->GetRelativeScale3D() : FVector::OneVector;
+	PastFormBaseLocation = PastForm ? PastForm->GetRelativeLocation() : FVector::ZeroVector;
+	PresentFormBaseLocation = PresentForm ? PresentForm->GetRelativeLocation() : FVector::ZeroVector;
+	FutureFormBaseLocation = FutureForm ? FutureForm->GetRelativeLocation() : FVector::ZeroVector;
 	bIsAnchored = bStartAnchored;
 	ApplyResolvedTCL(ResolveTCL(FMath::Clamp(TemporalCharge, ChronosTCL::MinValue, ChronosTCL::MaxValue)));
+	RecordHistorySample(ActiveForm, HistoryClockSeconds);
 }
 
 void ATemporalEntity::Tick(const float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (bRecordTemporalHistory && !bHistoryReplayActive && DeltaSeconds > 0.0f)
+	{
+		const float SampleInterval = 1.0f / FMath::Clamp(HistorySampleRateHz, 1.0f, 120.0f);
+		HistoryClockSeconds += DeltaSeconds;
+		HistorySampleAccumulator += DeltaSeconds;
+		int32 SamplesThisTick = 0;
+		const int32 MaxSamplesPerTick = FMath::Max(1, FMath::CeilToInt(FMath::Clamp(HistoryDurationSeconds, 1.0f, 300.0f) * FMath::Clamp(HistorySampleRateHz, 1.0f, 120.0f)));
+		while (HistorySampleAccumulator >= SampleInterval && SamplesThisTick < MaxSamplesPerTick)
+		{
+			HistorySampleAccumulator -= SampleInterval;
+			RecordHistorySample(ActiveForm, HistoryClockSeconds - HistorySampleAccumulator);
+			++SamplesThisTick;
+		}
+		if (SamplesThisTick == MaxSamplesPerTick)
+		{
+			HistorySampleAccumulator = FMath::Fmod(HistorySampleAccumulator, SampleInterval);
+		}
+	}
+
 	if (!bAutoCycleTCL || !GetWorld())
 	{
 		return;
@@ -100,6 +124,11 @@ void ATemporalEntity::Tick(const float DeltaSeconds)
 
 bool ATemporalEntity::SetTemporalCharge(const float NewTCL)
 {
+	if (bHistoryReplayActive)
+	{
+		return false;
+	}
+
 	const float RequestedTCL = FMath::Clamp(NewTCL, ChronosTCL::MinValue, ChronosTCL::MaxValue);
 	if (bIsAnchored)
 	{
@@ -109,10 +138,11 @@ bool ATemporalEntity::SetTemporalCharge(const float NewTCL)
 	}
 
 	const FResolvedTCL RequestedState = ResolveTCL(RequestedTCL);
-	if (RequestedState.bInTransition && !IsTransitionVolumeClear())
+	const float Direction = RequestedTCL - TemporalCharge;
+	const bool bScrubbingForward = Direction > 0.0f;
+	if (RequestedState.bInTransition && bScrubbingForward && !IsTransitionVolumeClear())
 	{
 		const float PreviousTCL = TemporalCharge;
-		const float Direction = RequestedTCL - PreviousTCL;
 		const bool bWasAlreadyInSameBand = ResolveTCL(PreviousTCL).bInTransition
 			&& ResolveTCL(PreviousTCL).BandStart == RequestedState.BandStart;
 
@@ -152,6 +182,231 @@ void ATemporalEntity::DisruptAnchor()
 {
 	bIsAnchored = false;
 	LastBlockReason = ETemporalBlockReason::None;
+}
+
+bool ATemporalEntity::GetHistorySample(
+	const ETemporalForm Form,
+	const float SecondsBack,
+	FTemporalHistorySample& OutSample) const
+{
+	if (!FMath::IsFinite(SecondsBack) || SecondsBack < 0.0f)
+	{
+		return false;
+	}
+
+	const int32 FormIndex = FormToIndex(Form);
+	if (!FormHistories.IsValidIndex(FormIndex))
+	{
+		return false;
+	}
+
+	const FTemporalFormHistory& History = FormHistories[FormIndex];
+	if (History.NumValidSamples <= 0 || History.Samples.IsEmpty())
+	{
+		return false;
+	}
+
+	const int32 Capacity = History.Samples.Num();
+	const int32 NewestIndex = (History.NextWriteIndex - 1 + Capacity) % Capacity;
+	const double NewestTime = History.Samples[NewestIndex].TimeSeconds;
+	return GetHistorySampleAtTime(Form, NewestTime - static_cast<double>(SecondsBack), OutSample);
+}
+
+int64 ATemporalEntity::GetHistoryBufferBytes() const
+{
+	int64 TotalBytes = 0;
+	for (const FTemporalFormHistory& History : FormHistories)
+	{
+		TotalBytes += static_cast<int64>(History.Samples.Num()) * sizeof(FTemporalHistorySample);
+	}
+	return TotalBytes;
+}
+
+int32 ATemporalEntity::GetHistorySampleCount(const ETemporalForm Form) const
+{
+	const int32 FormIndex = FormToIndex(Form);
+	return FormHistories.IsValidIndex(FormIndex) ? FormHistories[FormIndex].NumValidSamples : 0;
+}
+
+float ATemporalEntity::GetAvailableHistorySeconds(const ETemporalForm Form) const
+{
+	const int32 FormIndex = FormToIndex(Form);
+	if (!FormHistories.IsValidIndex(FormIndex))
+	{
+		return 0.0f;
+	}
+
+	const FTemporalFormHistory& History = FormHistories[FormIndex];
+	const int32 Capacity = History.Samples.Num();
+	if (History.NumValidSamples < 2 || Capacity <= 0)
+	{
+		return 0.0f;
+	}
+
+	const int32 OldestIndex = (History.NextWriteIndex - History.NumValidSamples + Capacity) % Capacity;
+	const int32 NewestIndex = (History.NextWriteIndex - 1 + Capacity) % Capacity;
+	return static_cast<float>(History.Samples[NewestIndex].TimeSeconds - History.Samples[OldestIndex].TimeSeconds);
+}
+
+bool ATemporalEntity::BeginHistoryReplay()
+{
+	if (bHistoryReplayActive || ResolveTCL(TemporalCharge).bInTransition || GetHistorySampleCount(ActiveForm) < 2)
+	{
+		return false;
+	}
+
+	if (!GetHistorySample(ActiveForm, 0.0f, LastHistoryReplaySample))
+	{
+		return false;
+	}
+
+	HistoryReplayForm = ActiveForm;
+	HistoryReplayAgeSeconds = 0.0f;
+	bActorCollisionWasEnabled = GetActorEnableCollision();
+	SetActorEnableCollision(false);
+	bHistoryReplayActive = true;
+	return true;
+}
+
+bool ATemporalEntity::AdvanceHistoryReplay(const float DeltaSeconds)
+{
+	if (!bHistoryReplayActive || !FMath::IsFinite(DeltaSeconds) || DeltaSeconds < 0.0f)
+	{
+		return false;
+	}
+
+	HistoryReplayAgeSeconds = FMath::Min(
+		HistoryReplayAgeSeconds + DeltaSeconds,
+		GetAvailableHistorySeconds(HistoryReplayForm));
+	if (!GetHistorySample(HistoryReplayForm, HistoryReplayAgeSeconds, LastHistoryReplaySample))
+	{
+		return false;
+	}
+
+	SetActorTransform(LastHistoryReplaySample.WorldTransform, false, nullptr, ETeleportType::TeleportPhysics);
+	return true;
+}
+
+void ATemporalEntity::EndHistoryReplay(const bool bInheritRecordedVelocity)
+{
+	if (!bHistoryReplayActive)
+	{
+		return;
+	}
+
+	bHistoryReplayActive = false;
+	SetActorEnableCollision(bActorCollisionWasEnabled);
+	SetActiveCollision(ActiveForm);
+	if (!bInheritRecordedVelocity)
+	{
+		return;
+	}
+
+	if (UStaticMeshComponent* ActiveComponent = FormToComponent(ActiveForm, PastForm, PresentForm, FutureForm))
+	{
+		if (ActiveComponent->IsSimulatingPhysics())
+		{
+			ActiveComponent->SetPhysicsLinearVelocity(LastHistoryReplaySample.LinearVelocity);
+			ActiveComponent->SetPhysicsAngularVelocityInRadians(LastHistoryReplaySample.AngularVelocityRadians);
+		}
+	}
+}
+
+void ATemporalEntity::InitializeHistoryBuffers()
+{
+	const int32 Capacity = FMath::Max(1, FMath::CeilToInt(
+		FMath::Clamp(HistoryDurationSeconds, 1.0f, 300.0f)
+		* FMath::Clamp(HistorySampleRateHz, 1.0f, 120.0f)));
+	FormHistories.SetNum(3);
+	for (FTemporalFormHistory& History : FormHistories)
+	{
+		History.Samples.SetNum(Capacity);
+		History.NextWriteIndex = 0;
+		History.NumValidSamples = 0;
+	}
+	HistoryClockSeconds = 0.0;
+	HistorySampleAccumulator = 0.0f;
+}
+
+void ATemporalEntity::RecordHistorySample(const ETemporalForm Form, const double TimeSeconds)
+{
+	const int32 FormIndex = FormToIndex(Form);
+	if (!FormHistories.IsValidIndex(FormIndex))
+	{
+		return;
+	}
+
+	FTemporalFormHistory& History = FormHistories[FormIndex];
+	const int32 Capacity = History.Samples.Num();
+	if (Capacity <= 0)
+	{
+		return;
+	}
+
+	FTemporalHistorySample& Sample = History.Samples[History.NextWriteIndex];
+	Sample.TimeSeconds = TimeSeconds;
+	Sample.WorldTransform = GetActorTransform();
+	Sample.LinearVelocity = GetVelocity();
+	Sample.AngularVelocityRadians = FVector::ZeroVector;
+	if (const UPrimitiveComponent* RootPrimitive = Cast<UPrimitiveComponent>(GetRootComponent()))
+	{
+		Sample.AngularVelocityRadians = RootPrimitive->GetPhysicsAngularVelocityInRadians();
+	}
+
+	History.NextWriteIndex = (History.NextWriteIndex + 1) % Capacity;
+	History.NumValidSamples = FMath::Min(History.NumValidSamples + 1, Capacity);
+}
+
+bool ATemporalEntity::GetHistorySampleAtTime(
+	const ETemporalForm Form,
+	const double TargetTimeSeconds,
+	FTemporalHistorySample& OutSample) const
+{
+	const int32 FormIndex = FormToIndex(Form);
+	if (!FormHistories.IsValidIndex(FormIndex))
+	{
+		return false;
+	}
+
+	const FTemporalFormHistory& History = FormHistories[FormIndex];
+	const int32 Capacity = History.Samples.Num();
+	if (History.NumValidSamples <= 0 || Capacity <= 0)
+	{
+		return false;
+	}
+
+	const int32 OldestIndex = (History.NextWriteIndex - History.NumValidSamples + Capacity) % Capacity;
+	const FTemporalHistorySample& Oldest = History.Samples[OldestIndex];
+	const int32 NewestIndex = (History.NextWriteIndex - 1 + Capacity) % Capacity;
+	const FTemporalHistorySample& Newest = History.Samples[NewestIndex];
+	if (TargetTimeSeconds < Oldest.TimeSeconds || TargetTimeSeconds > Newest.TimeSeconds)
+	{
+		return false;
+	}
+
+	const FTemporalHistorySample* Before = &Oldest;
+	for (int32 ChronologicalIndex = 1; ChronologicalIndex < History.NumValidSamples; ++ChronologicalIndex)
+	{
+		const int32 SampleIndex = (OldestIndex + ChronologicalIndex) % Capacity;
+		const FTemporalHistorySample& After = History.Samples[SampleIndex];
+		if (TargetTimeSeconds <= After.TimeSeconds)
+		{
+			const double TimeSpan = After.TimeSeconds - Before->TimeSeconds;
+			const float Alpha = TimeSpan > UE_SMALL_NUMBER
+				? static_cast<float>((TargetTimeSeconds - Before->TimeSeconds) / TimeSpan)
+				: 0.0f;
+			OutSample.TimeSeconds = TargetTimeSeconds;
+			OutSample.WorldTransform = FTransform::Identity;
+			OutSample.WorldTransform.Blend(Before->WorldTransform, After.WorldTransform, Alpha);
+			OutSample.LinearVelocity = FMath::Lerp(Before->LinearVelocity, After.LinearVelocity, Alpha);
+			OutSample.AngularVelocityRadians = FMath::Lerp(Before->AngularVelocityRadians, After.AngularVelocityRadians, Alpha);
+			return true;
+		}
+		Before = &After;
+	}
+
+	OutSample = Newest;
+	return true;
 }
 
 ATemporalEntity::FResolvedTCL ATemporalEntity::ResolveTCL(const float TCL)
@@ -251,13 +506,23 @@ bool ATemporalEntity::IsTransitionVolumeClear() const
 
 void ATemporalEntity::ApplyResolvedTCL(const FResolvedTCL& Resolved)
 {
-	const ETemporalForm NewForm = Resolved.bInTransition
-		? (Resolved.Progress < 0.5f ? Resolved.LowerForm : Resolved.UpperForm)
-		: Resolved.LowerForm;
+	ETemporalForm NewForm = Resolved.LowerForm;
+	if (Resolved.bInTransition)
+	{
+		// Preserve the canonical boundary ownership: TCL +0.5 is still Present,
+		// while TCL -0.5 belongs to Present as the upper side of that boundary.
+		const bool bPresentToFuture = Resolved.LowerForm == ETemporalForm::Present
+			&& Resolved.UpperForm == ETemporalForm::Future;
+		const bool bSelectUpperForm = bPresentToFuture
+			? TemporalCharge > 0.5f
+			: Resolved.Progress >= 0.5f;
+		NewForm = bSelectUpperForm ? Resolved.UpperForm : Resolved.LowerForm;
+	}
 
 	if (NewForm != ActiveForm)
 	{
 		SaveFormSnapshot(ActiveForm);
+		CaptureTransitionAnchor(ActiveForm, NewForm);
 		ActiveForm = NewForm;
 		RestoreFormSnapshot(ActiveForm);
 		UE_LOG(LogChronosTemporal, Verbose, TEXT("Entity %s switched to form %d at TCL %.3f"), *TemporalEntityId.ToString(), static_cast<int32>(ActiveForm), TemporalCharge);
@@ -265,7 +530,20 @@ void ATemporalEntity::ApplyResolvedTCL(const FResolvedTCL& Resolved)
 
 	MorphProgress = Resolved.bInTransition ? Resolved.Progress : 0.0f;
 	ApplyFormVisuals(Resolved);
-	SetActiveCollision(ActiveForm);
+	if (Resolved.bInTransition)
+	{
+		for (UStaticMeshComponent* Component : { PastForm, PresentForm, FutureForm })
+		{
+			if (Component)
+			{
+				Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			}
+		}
+	}
+	else
+	{
+		SetActiveCollision(ActiveForm);
+	}
 }
 
 void ATemporalEntity::ApplyFormVisuals(const FResolvedTCL& Resolved)
@@ -281,6 +559,9 @@ void ATemporalEntity::ApplyFormVisuals(const FResolvedTCL& Resolved)
 	if (PastForm) PastForm->SetRelativeScale3D(PastFormBaseScale);
 	if (PresentForm) PresentForm->SetRelativeScale3D(PresentFormBaseScale);
 	if (FutureForm) FutureForm->SetRelativeScale3D(FutureFormBaseScale);
+	if (PastForm) PastForm->SetRelativeLocation(PastFormBaseLocation);
+	if (PresentForm) PresentForm->SetRelativeLocation(PresentFormBaseLocation);
+	if (FutureForm) FutureForm->SetRelativeLocation(FutureFormBaseLocation);
 
 	if (!Resolved.bInTransition)
 	{
@@ -307,6 +588,12 @@ void ATemporalEntity::ApplyFormVisuals(const FResolvedTCL& Resolved)
 
 	LowerComponent->SetRelativeScale3D(LowerBaseScale * LowerWeight);
 	UpperComponent->SetRelativeScale3D(UpperBaseScale * UpperWeight);
+	const FVector LowerBaseLocation = FormToIndex(Resolved.LowerForm) == 0 ? PastFormBaseLocation
+		: FormToIndex(Resolved.LowerForm) == 1 ? PresentFormBaseLocation : FutureFormBaseLocation;
+	const FVector UpperBaseLocation = FormToIndex(Resolved.UpperForm) == 0 ? PastFormBaseLocation
+		: FormToIndex(Resolved.UpperForm) == 1 ? PresentFormBaseLocation : FutureFormBaseLocation;
+	LowerComponent->SetRelativeLocation(LowerBaseLocation * LowerWeight);
+	UpperComponent->SetRelativeLocation(UpperBaseLocation * UpperWeight);
 	LowerComponent->SetVisibility(LowerWeight > KINDA_SMALL_NUMBER, true);
 	UpperComponent->SetVisibility(UpperWeight > KINDA_SMALL_NUMBER, true);
 }
@@ -349,4 +636,22 @@ void ATemporalEntity::RestoreFormSnapshot(const ETemporalForm Form)
 	}
 
 	SetActorTransform(FormSnapshots[Index].WorldTransform, false, nullptr, ETeleportType::TeleportPhysics);
+}
+
+void ATemporalEntity::CaptureTransitionAnchor(const ETemporalForm SourceForm, const ETemporalForm DestinationForm)
+{
+	LastTransitionAnchor.bValid = true;
+	LastTransitionAnchor.SourceForm = SourceForm;
+	LastTransitionAnchor.DestinationForm = DestinationForm;
+	LastTransitionAnchor.TCL = TemporalCharge;
+	LastTransitionAnchor.RecordingTimeSeconds = HistoryClockSeconds;
+	LastTransitionAnchor.HandoffSample.TimeSeconds = HistoryClockSeconds;
+	LastTransitionAnchor.HandoffSample.WorldTransform = GetActorTransform();
+	LastTransitionAnchor.HandoffSample.LinearVelocity = GetVelocity();
+	LastTransitionAnchor.HandoffSample.AngularVelocityRadians = FVector::ZeroVector;
+	if (const UPrimitiveComponent* RootPrimitive = Cast<UPrimitiveComponent>(GetRootComponent()))
+	{
+		LastTransitionAnchor.HandoffSample.AngularVelocityRadians = RootPrimitive->GetPhysicsAngularVelocityInRadians();
+	}
+	RecordHistorySample(DestinationForm, HistoryClockSeconds);
 }

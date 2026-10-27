@@ -20,6 +20,8 @@ PRAGMA_DISABLE_DEPRECATION_WARNINGS
 enum class ETemporalBlockReason : uint8;
 enum class ETemporalForm : uint8;
 struct FGuid;
+struct FTemporalHistorySample;
+struct FTemporalTransitionAnchor;
 
 // ********** Begin ScriptStruct FTemporalFormSnapshot *********************************************
 struct Z_Construct_UScriptStruct_FTemporalFormSnapshot_Statics;
@@ -33,9 +35,55 @@ CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalFormSnapshot(E
 struct FTemporalFormSnapshot;
 // ********** End ScriptStruct FTemporalFormSnapshot ***********************************************
 
+// ********** Begin ScriptStruct FTemporalHistorySample ********************************************
+struct Z_Construct_UScriptStruct_FTemporalHistorySample_Statics;
+CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalHistorySample(ETypeConstructPhase);
+
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_50_GENERATED_BODY \
+	friend struct ::Z_Construct_UScriptStruct_FTemporalHistorySample_Statics; \
+	UE_NODEBUG static UScriptStruct* StaticStruct() { return Z_Construct_UScriptStruct_FTemporalHistorySample(ETypeConstructPhase::Inner); }
+
+
+struct FTemporalHistorySample;
+// ********** End ScriptStruct FTemporalHistorySample **********************************************
+
+// ********** Begin ScriptStruct FTemporalFormHistory **********************************************
+struct Z_Construct_UScriptStruct_FTemporalFormHistory_Statics;
+CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalFormHistory(ETypeConstructPhase);
+
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_68_GENERATED_BODY \
+	friend struct ::Z_Construct_UScriptStruct_FTemporalFormHistory_Statics; \
+	UE_NODEBUG static UScriptStruct* StaticStruct() { return Z_Construct_UScriptStruct_FTemporalFormHistory(ETypeConstructPhase::Inner); }
+
+
+struct FTemporalFormHistory;
+// ********** End ScriptStruct FTemporalFormHistory ************************************************
+
+// ********** Begin ScriptStruct FTemporalTransitionAnchor *****************************************
+struct Z_Construct_UScriptStruct_FTemporalTransitionAnchor_Statics;
+CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalTransitionAnchor(ETypeConstructPhase);
+
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_83_GENERATED_BODY \
+	friend struct ::Z_Construct_UScriptStruct_FTemporalTransitionAnchor_Statics; \
+	UE_NODEBUG static UScriptStruct* StaticStruct() { return Z_Construct_UScriptStruct_FTemporalTransitionAnchor(ETypeConstructPhase::Inner); }
+
+
+struct FTemporalTransitionAnchor;
+// ********** End ScriptStruct FTemporalTransitionAnchor *******************************************
+
 // ********** Begin Class ATemporalEntity **********************************************************
-#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_RPC_WRAPPERS_NO_PURE_DECLS \
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_RPC_WRAPPERS_NO_PURE_DECLS \
+	DECLARE_FUNCTION(execGetLastTransitionAnchor); \
 	DECLARE_FUNCTION(execGetTemporalEntityId); \
+	DECLARE_FUNCTION(execIsHistoryReplayActive); \
+	DECLARE_FUNCTION(execEndHistoryReplay); \
+	DECLARE_FUNCTION(execAdvanceHistoryReplay); \
+	DECLARE_FUNCTION(execBeginHistoryReplay); \
+	DECLARE_FUNCTION(execGetAvailableHistorySeconds); \
+	DECLARE_FUNCTION(execGetHistorySampleCount); \
+	DECLARE_FUNCTION(execGetHistoryBufferBytes); \
+	DECLARE_FUNCTION(execGetHistorySample); \
+	DECLARE_FUNCTION(execIsAnchored); \
 	DECLARE_FUNCTION(execDisruptAnchor); \
 	DECLARE_FUNCTION(execSetAnchored); \
 	DECLARE_FUNCTION(execGetLastBlockReason); \
@@ -45,11 +93,11 @@ struct FTemporalFormSnapshot;
 	DECLARE_FUNCTION(execSetTemporalCharge);
 
 
-#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_CALLBACK_WRAPPERS
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_CALLBACK_WRAPPERS
 struct Z_Construct_UClass_ATemporalEntity_Statics;
 CHRONOSRIFT_API UClass* Z_Construct_UClass_ATemporalEntity(ETypeConstructPhase);
 
-#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_INCLASS_NO_PURE_DECLS \
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_INCLASS_NO_PURE_DECLS \
 private: \
 	friend struct ::Z_Construct_UClass_ATemporalEntity_Statics; \
 	friend CHRONOSRIFT_API UClass* ::Z_Construct_UClass_ATemporalEntity(ETypeConstructPhase); \
@@ -58,7 +106,7 @@ public: \
 	DECLARE_SERIALIZER(ATemporalEntity)
 
 
-#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_ENHANCED_CONSTRUCTORS \
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_ENHANCED_CONSTRUCTORS \
 	/** Deleted move- and copy-constructors, should never be used */ \
 	ATemporalEntity(ATemporalEntity&&) = delete; \
 	ATemporalEntity(const ATemporalEntity&) = delete; \
@@ -68,14 +116,14 @@ public: \
 	NO_API virtual ~ATemporalEntity();
 
 
-#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_50_PROLOG
-#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_GENERATED_BODY \
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_107_PROLOG
+#define FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_GENERATED_BODY \
 PRAGMA_DISABLE_DEPRECATION_WARNINGS \
 public: \
-	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_RPC_WRAPPERS_NO_PURE_DECLS \
-	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_CALLBACK_WRAPPERS \
-	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_INCLASS_NO_PURE_DECLS \
-	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_53_ENHANCED_CONSTRUCTORS \
+	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_RPC_WRAPPERS_NO_PURE_DECLS \
+	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_CALLBACK_WRAPPERS \
+	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_INCLASS_NO_PURE_DECLS \
+	FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h_110_ENHANCED_CONSTRUCTORS \
 private: \
 PRAGMA_ENABLE_DEPRECATION_WARNINGS
 

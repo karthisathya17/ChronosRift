@@ -26,7 +26,10 @@ UPackage* Z_Construct_UPackage__Script_ChronosRift(ETypeConstructPhase);
 CHRONOSRIFT_API UEnum* Z_Construct_UEnum_ChronosRift_ETemporalBlockReason(ETypeConstructPhase);
 CHRONOSRIFT_API UEnum* Z_Construct_UEnum_ChronosRift_ETemporalForm(ETypeConstructPhase);
 CHRONOSRIFT_API UClass* Z_Construct_UClass_ATemporalEntity(ETypeConstructPhase);
+CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalFormHistory(ETypeConstructPhase);
 CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalFormSnapshot(ETypeConstructPhase);
+CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalHistorySample(ETypeConstructPhase);
+CHRONOSRIFT_API UScriptStruct* Z_Construct_UScriptStruct_FTemporalTransitionAnchor(ETypeConstructPhase);
 CHRONOSRIFT_API UClass* Z_Construct_UClass_ATemporalEntity(ETypeConstructPhase);
 // ********** End Same Module References ***********************************************************
 #define UHT_STRUCT_BASE(INIT) UE::CodeGen::ConstInit::TCompiledInObjectPtr<const FStructBaseChain>(UE::Private::AsStructBaseChain(INIT))
@@ -256,6 +259,421 @@ UScriptStruct* Z_Construct_UScriptStruct_FTemporalFormSnapshot(ETypeConstructPha
 #undef UHT_STATICS
 // ********** End ScriptStruct FTemporalFormSnapshot ***********************************************
 
+// ********** Begin ScriptStruct FTemporalHistorySample ********************************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UScriptStruct_FTemporalHistorySample_Statics
+struct UHT_STATICS
+{
+	static inline consteval int32 GetStructSize() { return DataSizeOf<FTemporalHistorySample>(); }
+	static inline consteval int16 GetStructAlignment() { return alignof(FTemporalHistorySample); }
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "BlueprintType", "true" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TimeSeconds_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_WorldTransform_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_LinearVelocity_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_AngularVelocityRadians_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin ScriptStruct FTemporalHistorySample constinit property declarations ************
+	static const UECodeGen_Private::FDoublePropertyParams NewProp_TimeSeconds;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_WorldTransform;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_LinearVelocity;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_AngularVelocityRadians;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End ScriptStruct FTemporalHistorySample constinit property declarations **************
+	static void* NewStructOps()
+	{
+		return (UScriptStruct::ICppStructOps*)new UScriptStruct::TCppStructOps<FTemporalHistorySample>();
+	}
+	static const UECodeGen_Private::FStructParams StructParams;
+}; // struct UHT_STATICS
+
+// ********** Begin ScriptStruct FTemporalHistorySample Property Definitions ***********************
+const UECodeGen_Private::FDoublePropertyParams UHT_STATICS::NewProp_TimeSeconds = { "TimeSeconds", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Double, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalHistorySample, TimeSeconds), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TimeSeconds_MetaData), NewProp_TimeSeconds_MetaData) };
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_WorldTransform = { "WorldTransform", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalHistorySample, WorldTransform), Z_Construct_UScriptStruct_FTransform, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_WorldTransform_MetaData), NewProp_WorldTransform_MetaData) };
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_LinearVelocity = { "LinearVelocity", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalHistorySample, LinearVelocity), Z_Construct_UScriptStruct_FVector, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_LinearVelocity_MetaData), NewProp_LinearVelocity_MetaData) };
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_AngularVelocityRadians = { "AngularVelocityRadians", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalHistorySample, AngularVelocityRadians), Z_Construct_UScriptStruct_FVector, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_AngularVelocityRadians_MetaData), NewProp_AngularVelocityRadians_MetaData) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_TimeSeconds,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_WorldTransform,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_LinearVelocity,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_AngularVelocityRadians,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End ScriptStruct FTemporalHistorySample Property Definitions *************************
+const UECodeGen_Private::FStructParams UHT_STATICS::StructParams = {
+	(FTypeConstructFunc*)Z_Construct_UPackage__Script_ChronosRift,
+	nullptr,
+	&NewStructOps,
+	"TemporalHistorySample",
+	UHT_STATICS::PropPointers,
+	UE_ARRAY_COUNT(UHT_STATICS::PropPointers),
+	DataSizeOf<FTemporalHistorySample>(),
+	alignof(FTemporalHistorySample),
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	EStructFlags(0x00000001),
+	METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)
+};
+static FStructRegistrationInfo Z_Registration_Info_UScriptStruct_FTemporalHistorySample;
+UScriptStruct* Z_Construct_UScriptStruct_FTemporalHistorySample(ETypeConstructPhase Phase)
+{
+	if (Phase == ETypeConstructPhase::Outer)
+	{
+		if (!Z_Registration_Info_UScriptStruct_FTemporalHistorySample.OuterSingleton)
+		{
+			Z_Registration_Info_UScriptStruct_FTemporalHistorySample.OuterSingleton = GetStaticStruct(Z_Construct_UScriptStruct_FTemporalHistorySample, (UObject*)Z_Construct_UPackage__Script_ChronosRift(ETypeConstructPhase::Outer), TEXT("TemporalHistorySample"));
+		}
+		return Z_Registration_Info_UScriptStruct_FTemporalHistorySample.OuterSingleton;
+	}
+	if (!Z_Registration_Info_UScriptStruct_FTemporalHistorySample.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUScriptStruct(Z_Registration_Info_UScriptStruct_FTemporalHistorySample.InnerSingleton, UHT_STATICS::StructParams);
+	}
+	return CastChecked<UScriptStruct>(Z_Registration_Info_UScriptStruct_FTemporalHistorySample.InnerSingleton);
+}
+#undef UHT_STATICS
+// ********** End ScriptStruct FTemporalHistorySample **********************************************
+
+// ********** Begin ScriptStruct FTemporalFormHistory **********************************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UScriptStruct_FTemporalFormHistory_Statics
+struct UHT_STATICS
+{
+	static inline consteval int32 GetStructSize() { return DataSizeOf<FTemporalFormHistory>(); }
+	static inline consteval int16 GetStructAlignment() { return alignof(FTemporalFormHistory); }
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "BlueprintType", "true" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_Samples_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_NextWriteIndex_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_NumValidSamples_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin ScriptStruct FTemporalFormHistory constinit property declarations **************
+	static const UECodeGen_Private::FStructPropertyParams NewProp_Samples_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_Samples;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_NextWriteIndex;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_NumValidSamples;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End ScriptStruct FTemporalFormHistory constinit property declarations ****************
+	static void* NewStructOps()
+	{
+		return (UScriptStruct::ICppStructOps*)new UScriptStruct::TCppStructOps<FTemporalFormHistory>();
+	}
+	static const UECodeGen_Private::FStructParams StructParams;
+}; // struct UHT_STATICS
+
+// ********** Begin ScriptStruct FTemporalFormHistory Property Definitions *************************
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_Samples_Inner = { "Samples", nullptr, (EPropertyFlags)0x0000000000020000, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTemporalHistorySample, METADATA_PARAMS(0, nullptr) }; // 8b824da894faaf9e8359cee8b858f1310d37dcdb
+const UECodeGen_Private::FArrayPropertyParams UHT_STATICS::NewProp_Samples = { "Samples", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Array, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalFormHistory, Samples), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_Samples_MetaData), NewProp_Samples_MetaData) }; // 8b824da894faaf9e8359cee8b858f1310d37dcdb
+const UECodeGen_Private::FIntPropertyParams UHT_STATICS::NewProp_NextWriteIndex = { "NextWriteIndex", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Int, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalFormHistory, NextWriteIndex), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_NextWriteIndex_MetaData), NewProp_NextWriteIndex_MetaData) };
+const UECodeGen_Private::FIntPropertyParams UHT_STATICS::NewProp_NumValidSamples = { "NumValidSamples", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Int, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalFormHistory, NumValidSamples), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_NumValidSamples_MetaData), NewProp_NumValidSamples_MetaData) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Samples_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Samples,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_NextWriteIndex,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_NumValidSamples,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End ScriptStruct FTemporalFormHistory Property Definitions ***************************
+const UECodeGen_Private::FStructParams UHT_STATICS::StructParams = {
+	(FTypeConstructFunc*)Z_Construct_UPackage__Script_ChronosRift,
+	nullptr,
+	&NewStructOps,
+	"TemporalFormHistory",
+	UHT_STATICS::PropPointers,
+	UE_ARRAY_COUNT(UHT_STATICS::PropPointers),
+	DataSizeOf<FTemporalFormHistory>(),
+	alignof(FTemporalFormHistory),
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	EStructFlags(0x00000001),
+	METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)
+};
+static FStructRegistrationInfo Z_Registration_Info_UScriptStruct_FTemporalFormHistory;
+UScriptStruct* Z_Construct_UScriptStruct_FTemporalFormHistory(ETypeConstructPhase Phase)
+{
+	if (Phase == ETypeConstructPhase::Outer)
+	{
+		if (!Z_Registration_Info_UScriptStruct_FTemporalFormHistory.OuterSingleton)
+		{
+			Z_Registration_Info_UScriptStruct_FTemporalFormHistory.OuterSingleton = GetStaticStruct(Z_Construct_UScriptStruct_FTemporalFormHistory, (UObject*)Z_Construct_UPackage__Script_ChronosRift(ETypeConstructPhase::Outer), TEXT("TemporalFormHistory"));
+		}
+		return Z_Registration_Info_UScriptStruct_FTemporalFormHistory.OuterSingleton;
+	}
+	if (!Z_Registration_Info_UScriptStruct_FTemporalFormHistory.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUScriptStruct(Z_Registration_Info_UScriptStruct_FTemporalFormHistory.InnerSingleton, UHT_STATICS::StructParams);
+	}
+	return CastChecked<UScriptStruct>(Z_Registration_Info_UScriptStruct_FTemporalFormHistory.InnerSingleton);
+}
+#undef UHT_STATICS
+// ********** End ScriptStruct FTemporalFormHistory ************************************************
+
+// ********** Begin ScriptStruct FTemporalTransitionAnchor *****************************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UScriptStruct_FTemporalTransitionAnchor_Statics
+struct UHT_STATICS
+{
+	static inline consteval int32 GetStructSize() { return DataSizeOf<FTemporalTransitionAnchor>(); }
+	static inline consteval int16 GetStructAlignment() { return alignof(FTemporalTransitionAnchor); }
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "BlueprintType", "true" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bValid_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_SourceForm_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_DestinationForm_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_TCL_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_RecordingTimeSeconds_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_HandoffSample_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin ScriptStruct FTemporalTransitionAnchor constinit property declarations *********
+	static void NewProp_bValid_SetBit(void* Obj)
+	{
+		((FTemporalTransitionAnchor*)Obj)->bValid = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bValid;
+	static const UECodeGen_Private::FBytePropertyParams NewProp_SourceForm_Underlying;
+	static const UECodeGen_Private::FEnumPropertyParams NewProp_SourceForm;
+	static const UECodeGen_Private::FBytePropertyParams NewProp_DestinationForm_Underlying;
+	static const UECodeGen_Private::FEnumPropertyParams NewProp_DestinationForm;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_TCL;
+	static const UECodeGen_Private::FDoublePropertyParams NewProp_RecordingTimeSeconds;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_HandoffSample;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End ScriptStruct FTemporalTransitionAnchor constinit property declarations ***********
+	static void* NewStructOps()
+	{
+		return (UScriptStruct::ICppStructOps*)new UScriptStruct::TCppStructOps<FTemporalTransitionAnchor>();
+	}
+	static const UECodeGen_Private::FStructParams StructParams;
+}; // struct UHT_STATICS
+
+// ********** Begin ScriptStruct FTemporalTransitionAnchor Property Definitions ********************
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_bValid = { "bValid", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(FTemporalTransitionAnchor), &UHT_STATICS::NewProp_bValid_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bValid_MetaData), NewProp_bValid_MetaData) };
+const UECodeGen_Private::FBytePropertyParams UHT_STATICS::NewProp_SourceForm_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FEnumPropertyParams UHT_STATICS::NewProp_SourceForm = { "SourceForm", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Enum, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalTransitionAnchor, SourceForm), Z_Construct_UEnum_ChronosRift_ETemporalForm, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_SourceForm_MetaData), NewProp_SourceForm_MetaData) }; // 012a2907036bd92493882c3c0c2caa4e48e67273
+const UECodeGen_Private::FBytePropertyParams UHT_STATICS::NewProp_DestinationForm_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FEnumPropertyParams UHT_STATICS::NewProp_DestinationForm = { "DestinationForm", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Enum, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalTransitionAnchor, DestinationForm), Z_Construct_UEnum_ChronosRift_ETemporalForm, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_DestinationForm_MetaData), NewProp_DestinationForm_MetaData) }; // 012a2907036bd92493882c3c0c2caa4e48e67273
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_TCL = { "TCL", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalTransitionAnchor, TCL), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_TCL_MetaData), NewProp_TCL_MetaData) };
+const UECodeGen_Private::FDoublePropertyParams UHT_STATICS::NewProp_RecordingTimeSeconds = { "RecordingTimeSeconds", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Double, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalTransitionAnchor, RecordingTimeSeconds), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_RecordingTimeSeconds_MetaData), NewProp_RecordingTimeSeconds_MetaData) };
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_HandoffSample = { "HandoffSample", nullptr, (EPropertyFlags)0x0010000000020015, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, STRUCT_OFFSET(FTemporalTransitionAnchor, HandoffSample), Z_Construct_UScriptStruct_FTemporalHistorySample, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HandoffSample_MetaData), NewProp_HandoffSample_MetaData) }; // 8b824da894faaf9e8359cee8b858f1310d37dcdb
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_bValid,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SourceForm_Underlying,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SourceForm,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_DestinationForm_Underlying,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_DestinationForm,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_TCL,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_RecordingTimeSeconds,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_HandoffSample,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End ScriptStruct FTemporalTransitionAnchor Property Definitions **********************
+const UECodeGen_Private::FStructParams UHT_STATICS::StructParams = {
+	(FTypeConstructFunc*)Z_Construct_UPackage__Script_ChronosRift,
+	nullptr,
+	&NewStructOps,
+	"TemporalTransitionAnchor",
+	UHT_STATICS::PropPointers,
+	UE_ARRAY_COUNT(UHT_STATICS::PropPointers),
+	DataSizeOf<FTemporalTransitionAnchor>(),
+	alignof(FTemporalTransitionAnchor),
+	RF_Public|RF_Transient|RF_MarkAsNative,
+	EStructFlags(0x00000001),
+	METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)
+};
+static FStructRegistrationInfo Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor;
+UScriptStruct* Z_Construct_UScriptStruct_FTemporalTransitionAnchor(ETypeConstructPhase Phase)
+{
+	if (Phase == ETypeConstructPhase::Outer)
+	{
+		if (!Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor.OuterSingleton)
+		{
+			Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor.OuterSingleton = GetStaticStruct(Z_Construct_UScriptStruct_FTemporalTransitionAnchor, (UObject*)Z_Construct_UPackage__Script_ChronosRift(ETypeConstructPhase::Outer), TEXT("TemporalTransitionAnchor"));
+		}
+		return Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor.OuterSingleton;
+	}
+	if (!Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor.InnerSingleton)
+	{
+		UECodeGen_Private::ConstructUScriptStruct(Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor.InnerSingleton, UHT_STATICS::StructParams);
+	}
+	return CastChecked<UScriptStruct>(Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor.InnerSingleton);
+}
+#undef UHT_STATICS
+// ********** End ScriptStruct FTemporalTransitionAnchor *******************************************
+
+// ********** Begin Class ATemporalEntity Function AdvanceHistoryReplay ****************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_AdvanceHistoryReplay_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventAdvanceHistoryReplay_Parms
+	{
+		float DeltaSeconds;
+		bool ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function AdvanceHistoryReplay constinit property declarations ******************
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_DeltaSeconds;
+	static void NewProp_ReturnValue_SetBit(void* Obj)
+	{
+		((TemporalEntity_eventAdvanceHistoryReplay_Parms*)Obj)->ReturnValue = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function AdvanceHistoryReplay constinit property declarations ********************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function AdvanceHistoryReplay Property Definitions *****************************
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_DeltaSeconds = { "DeltaSeconds", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventAdvanceHistoryReplay_Parms, DeltaSeconds), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(TemporalEntity_eventAdvanceHistoryReplay_Parms), &UHT_STATICS::NewProp_ReturnValue_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_DeltaSeconds,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function AdvanceHistoryReplay Property Definitions *******************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "AdvanceHistoryReplay", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventAdvanceHistoryReplay_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventAdvanceHistoryReplay_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_AdvanceHistoryReplay(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execAdvanceHistoryReplay)
+{
+	P_GET_PROPERTY(FFloatProperty,Z_Param_DeltaSeconds);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->AdvanceHistoryReplay(Z_Param_DeltaSeconds);
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function AdvanceHistoryReplay ******************************
+
+// ********** Begin Class ATemporalEntity Function BeginHistoryReplay ******************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_BeginHistoryReplay_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventBeginHistoryReplay_Parms
+	{
+		bool ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function BeginHistoryReplay constinit property declarations ********************
+	static void NewProp_ReturnValue_SetBit(void* Obj)
+	{
+		((TemporalEntity_eventBeginHistoryReplay_Parms*)Obj)->ReturnValue = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function BeginHistoryReplay constinit property declarations **********************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function BeginHistoryReplay Property Definitions *******************************
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(TemporalEntity_eventBeginHistoryReplay_Parms), &UHT_STATICS::NewProp_ReturnValue_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function BeginHistoryReplay Property Definitions *********************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "BeginHistoryReplay", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventBeginHistoryReplay_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventBeginHistoryReplay_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_BeginHistoryReplay(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execBeginHistoryReplay)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->BeginHistoryReplay();
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function BeginHistoryReplay ********************************
+
 // ********** Begin Class ATemporalEntity Function DisruptAnchor ***********************************
 #ifdef UHT_STATICS
 #error UHT_STATICS already defined
@@ -293,6 +711,65 @@ DEFINE_FUNCTION(ATemporalEntity::execDisruptAnchor)
 	P_NATIVE_END;
 }
 // ********** End Class ATemporalEntity Function DisruptAnchor *************************************
+
+// ********** Begin Class ATemporalEntity Function EndHistoryReplay ********************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_EndHistoryReplay_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventEndHistoryReplay_Parms
+	{
+		bool bInheritRecordedVelocity;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "CPP_Default_bInheritRecordedVelocity", "true" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function EndHistoryReplay constinit property declarations **********************
+	static void NewProp_bInheritRecordedVelocity_SetBit(void* Obj)
+	{
+		((TemporalEntity_eventEndHistoryReplay_Parms*)Obj)->bInheritRecordedVelocity = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bInheritRecordedVelocity;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function EndHistoryReplay constinit property declarations ************************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function EndHistoryReplay Property Definitions *********************************
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_bInheritRecordedVelocity = { "bInheritRecordedVelocity", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(TemporalEntity_eventEndHistoryReplay_Parms), &UHT_STATICS::NewProp_bInheritRecordedVelocity_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_bInheritRecordedVelocity,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function EndHistoryReplay Property Definitions ***********************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "EndHistoryReplay", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventEndHistoryReplay_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x04020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventEndHistoryReplay_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_EndHistoryReplay(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execEndHistoryReplay)
+{
+	P_GET_UBOOL(Z_Param_bInheritRecordedVelocity);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	P_THIS->EndHistoryReplay(Z_Param_bInheritRecordedVelocity);
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function EndHistoryReplay **********************************
 
 // ********** Begin Class ATemporalEntity Function GetActiveForm ***********************************
 #ifdef UHT_STATICS
@@ -350,6 +827,262 @@ DEFINE_FUNCTION(ATemporalEntity::execGetActiveForm)
 }
 // ********** End Class ATemporalEntity Function GetActiveForm *************************************
 
+// ********** Begin Class ATemporalEntity Function GetAvailableHistorySeconds **********************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_GetAvailableHistorySeconds_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventGetAvailableHistorySeconds_Parms
+	{
+		ETemporalForm Form;
+		float ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function GetAvailableHistorySeconds constinit property declarations ************
+	static const UECodeGen_Private::FBytePropertyParams NewProp_Form_Underlying;
+	static const UECodeGen_Private::FEnumPropertyParams NewProp_Form;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function GetAvailableHistorySeconds constinit property declarations **************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function GetAvailableHistorySeconds Property Definitions ***********************
+const UECodeGen_Private::FBytePropertyParams UHT_STATICS::NewProp_Form_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FEnumPropertyParams UHT_STATICS::NewProp_Form = { "Form", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Enum, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetAvailableHistorySeconds_Parms, Form), Z_Construct_UEnum_ChronosRift_ETemporalForm, METADATA_PARAMS(0, nullptr) }; // 012a2907036bd92493882c3c0c2caa4e48e67273
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetAvailableHistorySeconds_Parms, ReturnValue), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Form_Underlying,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Form,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function GetAvailableHistorySeconds Property Definitions *************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "GetAvailableHistorySeconds", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventGetAvailableHistorySeconds_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventGetAvailableHistorySeconds_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_GetAvailableHistorySeconds(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execGetAvailableHistorySeconds)
+{
+	P_GET_ENUM(ETemporalForm,Z_Param_Form);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(float*)Z_Param__Result=P_THIS->GetAvailableHistorySeconds(ETemporalForm(Z_Param_Form));
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function GetAvailableHistorySeconds ************************
+
+// ********** Begin Class ATemporalEntity Function GetHistoryBufferBytes ***************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_GetHistoryBufferBytes_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventGetHistoryBufferBytes_Parms
+	{
+		int64 ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function GetHistoryBufferBytes constinit property declarations *****************
+	static const UECodeGen_Private::FInt64PropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function GetHistoryBufferBytes constinit property declarations *******************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function GetHistoryBufferBytes Property Definitions ****************************
+const UECodeGen_Private::FInt64PropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Int64, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetHistoryBufferBytes_Parms, ReturnValue), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function GetHistoryBufferBytes Property Definitions ******************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "GetHistoryBufferBytes", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventGetHistoryBufferBytes_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventGetHistoryBufferBytes_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_GetHistoryBufferBytes(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execGetHistoryBufferBytes)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int64*)Z_Param__Result=P_THIS->GetHistoryBufferBytes();
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function GetHistoryBufferBytes *****************************
+
+// ********** Begin Class ATemporalEntity Function GetHistorySample ********************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_GetHistorySample_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventGetHistorySample_Parms
+	{
+		ETemporalForm Form;
+		float SecondsBack;
+		FTemporalHistorySample OutSample;
+		bool ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+#if !UE_BUILD_SHIPPING
+		{ "Comment", "/** Read an interpolated sample by age (0 = newest), without reversing Chaos simulation. */" },
+#endif
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+#if !UE_BUILD_SHIPPING
+		{ "ToolTip", "Read an interpolated sample by age (0 = newest), without reversing Chaos simulation." },
+#endif
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function GetHistorySample constinit property declarations **********************
+	static const UECodeGen_Private::FBytePropertyParams NewProp_Form_Underlying;
+	static const UECodeGen_Private::FEnumPropertyParams NewProp_Form;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_SecondsBack;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_OutSample;
+	static void NewProp_ReturnValue_SetBit(void* Obj)
+	{
+		((TemporalEntity_eventGetHistorySample_Parms*)Obj)->ReturnValue = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function GetHistorySample constinit property declarations ************************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function GetHistorySample Property Definitions *********************************
+const UECodeGen_Private::FBytePropertyParams UHT_STATICS::NewProp_Form_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FEnumPropertyParams UHT_STATICS::NewProp_Form = { "Form", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Enum, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetHistorySample_Parms, Form), Z_Construct_UEnum_ChronosRift_ETemporalForm, METADATA_PARAMS(0, nullptr) }; // 012a2907036bd92493882c3c0c2caa4e48e67273
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_SecondsBack = { "SecondsBack", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetHistorySample_Parms, SecondsBack), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_OutSample = { "OutSample", nullptr, (EPropertyFlags)0x0010000000000180, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetHistorySample_Parms, OutSample), Z_Construct_UScriptStruct_FTemporalHistorySample, METADATA_PARAMS(0, nullptr) }; // 8b824da894faaf9e8359cee8b858f1310d37dcdb
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(TemporalEntity_eventGetHistorySample_Parms), &UHT_STATICS::NewProp_ReturnValue_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Form_Underlying,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Form,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SecondsBack,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_OutSample,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function GetHistorySample Property Definitions ***********************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "GetHistorySample", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventGetHistorySample_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54420401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventGetHistorySample_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_GetHistorySample(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execGetHistorySample)
+{
+	P_GET_ENUM(ETemporalForm,Z_Param_Form);
+	P_GET_PROPERTY(FFloatProperty,Z_Param_SecondsBack);
+	P_GET_STRUCT_REF(FTemporalHistorySample,Z_Param_Out_OutSample);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->GetHistorySample(ETemporalForm(Z_Param_Form),Z_Param_SecondsBack,Z_Param_Out_OutSample);
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function GetHistorySample **********************************
+
+// ********** Begin Class ATemporalEntity Function GetHistorySampleCount ***************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_GetHistorySampleCount_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventGetHistorySampleCount_Parms
+	{
+		ETemporalForm Form;
+		int32 ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function GetHistorySampleCount constinit property declarations *****************
+	static const UECodeGen_Private::FBytePropertyParams NewProp_Form_Underlying;
+	static const UECodeGen_Private::FEnumPropertyParams NewProp_Form;
+	static const UECodeGen_Private::FIntPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function GetHistorySampleCount constinit property declarations *******************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function GetHistorySampleCount Property Definitions ****************************
+const UECodeGen_Private::FBytePropertyParams UHT_STATICS::NewProp_Form_Underlying = { "UnderlyingType", nullptr, (EPropertyFlags)0x0000000000000000, UECodeGen_Private::EPropertyGenFlags::Byte, nullptr, nullptr, 1, 0, nullptr, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FEnumPropertyParams UHT_STATICS::NewProp_Form = { "Form", nullptr, (EPropertyFlags)0x0010000000000080, UECodeGen_Private::EPropertyGenFlags::Enum, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetHistorySampleCount_Parms, Form), Z_Construct_UEnum_ChronosRift_ETemporalForm, METADATA_PARAMS(0, nullptr) }; // 012a2907036bd92493882c3c0c2caa4e48e67273
+const UECodeGen_Private::FIntPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Int, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetHistorySampleCount_Parms, ReturnValue), METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Form_Underlying,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_Form,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function GetHistorySampleCount Property Definitions ******************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "GetHistorySampleCount", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventGetHistorySampleCount_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventGetHistorySampleCount_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_GetHistorySampleCount(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execGetHistorySampleCount)
+{
+	P_GET_ENUM(ETemporalForm,Z_Param_Form);
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(int32*)Z_Param__Result=P_THIS->GetHistorySampleCount(ETemporalForm(Z_Param_Form));
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function GetHistorySampleCount *****************************
+
 // ********** Begin Class ATemporalEntity Function GetLastBlockReason ******************************
 #ifdef UHT_STATICS
 #error UHT_STATICS already defined
@@ -405,6 +1138,59 @@ DEFINE_FUNCTION(ATemporalEntity::execGetLastBlockReason)
 	P_NATIVE_END;
 }
 // ********** End Class ATemporalEntity Function GetLastBlockReason ********************************
+
+// ********** Begin Class ATemporalEntity Function GetLastTransitionAnchor *************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_GetLastTransitionAnchor_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventGetLastTransitionAnchor_Parms
+	{
+		FTemporalTransitionAnchor ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function GetLastTransitionAnchor constinit property declarations ***************
+	static const UECodeGen_Private::FStructPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function GetLastTransitionAnchor constinit property declarations *****************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function GetLastTransitionAnchor Property Definitions **************************
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, STRUCT_OFFSET(TemporalEntity_eventGetLastTransitionAnchor_Parms, ReturnValue), Z_Construct_UScriptStruct_FTemporalTransitionAnchor, METADATA_PARAMS(0, nullptr) }; // be46fbd20bb730705ec1f2b30956bc301dfa8999
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function GetLastTransitionAnchor Property Definitions ****************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "GetLastTransitionAnchor", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventGetLastTransitionAnchor_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventGetLastTransitionAnchor_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_GetLastTransitionAnchor(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execGetLastTransitionAnchor)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(FTemporalTransitionAnchor*)Z_Param__Result=P_THIS->GetLastTransitionAnchor();
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function GetLastTransitionAnchor ***************************
 
 // ********** Begin Class ATemporalEntity Function GetMorphProgress ********************************
 #ifdef UHT_STATICS
@@ -564,6 +1350,120 @@ DEFINE_FUNCTION(ATemporalEntity::execGetTemporalEntityId)
 	P_NATIVE_END;
 }
 // ********** End Class ATemporalEntity Function GetTemporalEntityId *******************************
+
+// ********** Begin Class ATemporalEntity Function IsAnchored **************************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_IsAnchored_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventIsAnchored_Parms
+	{
+		bool ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function IsAnchored constinit property declarations ****************************
+	static void NewProp_ReturnValue_SetBit(void* Obj)
+	{
+		((TemporalEntity_eventIsAnchored_Parms*)Obj)->ReturnValue = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function IsAnchored constinit property declarations ******************************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function IsAnchored Property Definitions ***************************************
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(TemporalEntity_eventIsAnchored_Parms), &UHT_STATICS::NewProp_ReturnValue_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function IsAnchored Property Definitions *****************************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "IsAnchored", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventIsAnchored_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventIsAnchored_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_IsAnchored(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execIsAnchored)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsAnchored();
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function IsAnchored ****************************************
+
+// ********** Begin Class ATemporalEntity Function IsHistoryReplayActive ***************************
+#ifdef UHT_STATICS
+#error UHT_STATICS already defined
+#endif
+#define UHT_STATICS Z_Construct_UFunction_ATemporalEntity_IsHistoryReplayActive_Statics
+struct UHT_STATICS
+{
+	struct TemporalEntity_eventIsHistoryReplayActive_Parms
+	{
+		bool ReturnValue;
+	};
+#if WITH_METADATA
+	static constexpr UECodeGen_Private::FMetaDataPairParam Type_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+#endif // WITH_METADATA
+
+// ********** Begin Function IsHistoryReplayActive constinit property declarations *****************
+	static void NewProp_ReturnValue_SetBit(void* Obj)
+	{
+		((TemporalEntity_eventIsHistoryReplayActive_Parms*)Obj)->ReturnValue = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_ReturnValue;
+	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
+// ********** End Function IsHistoryReplayActive constinit property declarations *******************
+	static const UECodeGen_Private::FFunctionParams FuncParams;
+};
+
+// ********** Begin Function IsHistoryReplayActive Property Definitions ****************************
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_ReturnValue = { "ReturnValue", nullptr, (EPropertyFlags)0x0010000000000580, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(TemporalEntity_eventIsHistoryReplayActive_Parms), &UHT_STATICS::NewProp_ReturnValue_SetBit, METADATA_PARAMS(0, nullptr) };
+const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_ReturnValue,
+};
+static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
+// ********** End Function IsHistoryReplayActive Property Definitions ******************************
+const UECodeGen_Private::FFunctionParams UHT_STATICS::FuncParams = { { (FTypeConstructFunc*)Z_Construct_UClass_ATemporalEntity, nullptr, "IsHistoryReplayActive", UHT_STATICS::PropPointers, UE_ARRAY_COUNT(UHT_STATICS::PropPointers), DataSizeOf<UHT_STATICS::TemporalEntity_eventIsHistoryReplayActive_Parms>(), RF_Public|RF_Transient|RF_MarkAsNative, (EFunctionFlags)0x54020401, 0, 0, METADATA_PARAMS(UE_ARRAY_COUNT(UHT_STATICS::Type_MetaData), UHT_STATICS::Type_MetaData)},  };
+static_assert(sizeof(UHT_STATICS::TemporalEntity_eventIsHistoryReplayActive_Parms) < MAX_uint16);
+UFunction* Z_Construct_UFunction_ATemporalEntity_IsHistoryReplayActive(ETypeConstructPhase Phase)
+{
+	static UFunction* ReturnFunction = nullptr;
+	if (!ReturnFunction)
+	{
+		UECodeGen_Private::ConstructUFunction(&ReturnFunction, UHT_STATICS::FuncParams);
+	}
+	return ReturnFunction;
+}
+#undef UHT_STATICS
+DEFINE_FUNCTION(ATemporalEntity::execIsHistoryReplayActive)
+{
+	P_FINISH;
+	P_NATIVE_BEGIN;
+	*(bool*)Z_Param__Result=P_THIS->IsHistoryReplayActive();
+	P_NATIVE_END;
+}
+// ********** End Class ATemporalEntity Function IsHistoryReplayActive *****************************
 
 // ********** Begin Class ATemporalEntity Function OnTemporalTransitionBlocked *********************
 struct TemporalEntity_eventOnTemporalTransitionBlocked_Parms
@@ -858,6 +1758,36 @@ struct UHT_STATICS
 		{ "Category", "Chronos Rift|Temporal|State" },
 		{ "ModuleRelativePath", "TemporalEntity.h" },
 	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_HistoryDurationSeconds_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ClampMax", "300.0" },
+		{ "ClampMin", "1.0" },
+#if !UE_BUILD_SHIPPING
+		{ "Comment", "/** Per-form transform/velocity history. Only the active form is sampled. */" },
+#endif
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+#if !UE_BUILD_SHIPPING
+		{ "ToolTip", "Per-form transform/velocity history. Only the active form is sampled." },
+#endif
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_HistorySampleRateHz_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ClampMax", "120.0" },
+		{ "ClampMin", "1.0" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_bRecordTemporalHistory_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_FormHistories_MetaData[] = {
+		{ "Category", "Chronos Rift|History" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
+	static constexpr UECodeGen_Private::FMetaDataPairParam NewProp_LastTransitionAnchor_MetaData[] = {
+		{ "Category", "Chronos Rift|Temporal|State" },
+		{ "ModuleRelativePath", "TemporalEntity.h" },
+	};
 #endif // WITH_METADATA
 
 // ********** Begin Class ATemporalEntity constinit property declarations **************************
@@ -899,26 +1829,56 @@ struct UHT_STATICS
 	static const UECodeGen_Private::FMapPropertyParams NewProp_PuzzleVariables;
 	static const UECodeGen_Private::FStructPropertyParams NewProp_FormSnapshots_Inner;
 	static const UECodeGen_Private::FArrayPropertyParams NewProp_FormSnapshots;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_HistoryDurationSeconds;
+	static const UECodeGen_Private::FFloatPropertyParams NewProp_HistorySampleRateHz;
+	static void NewProp_bRecordTemporalHistory_SetBit(void* Obj)
+	{
+		((ATemporalEntity*)Obj)->bRecordTemporalHistory = 1;
+	}
+	static const UECodeGen_Private::FBoolPropertyParams NewProp_bRecordTemporalHistory;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_FormHistories_Inner;
+	static const UECodeGen_Private::FArrayPropertyParams NewProp_FormHistories;
+	static const UECodeGen_Private::FStructPropertyParams NewProp_LastTransitionAnchor;
 	static const UECodeGen_Private::FPropertyParamsBase* const PropPointers[];
 // ********** End Class ATemporalEntity constinit property declarations ****************************
 	static constexpr UE::CodeGen::FClassNativeFunction Funcs[] = {
+		{ .NameUTF8 = UTF8TEXT("AdvanceHistoryReplay"), .Pointer = &ATemporalEntity::execAdvanceHistoryReplay },
+		{ .NameUTF8 = UTF8TEXT("BeginHistoryReplay"), .Pointer = &ATemporalEntity::execBeginHistoryReplay },
 		{ .NameUTF8 = UTF8TEXT("DisruptAnchor"), .Pointer = &ATemporalEntity::execDisruptAnchor },
+		{ .NameUTF8 = UTF8TEXT("EndHistoryReplay"), .Pointer = &ATemporalEntity::execEndHistoryReplay },
 		{ .NameUTF8 = UTF8TEXT("GetActiveForm"), .Pointer = &ATemporalEntity::execGetActiveForm },
+		{ .NameUTF8 = UTF8TEXT("GetAvailableHistorySeconds"), .Pointer = &ATemporalEntity::execGetAvailableHistorySeconds },
+		{ .NameUTF8 = UTF8TEXT("GetHistoryBufferBytes"), .Pointer = &ATemporalEntity::execGetHistoryBufferBytes },
+		{ .NameUTF8 = UTF8TEXT("GetHistorySample"), .Pointer = &ATemporalEntity::execGetHistorySample },
+		{ .NameUTF8 = UTF8TEXT("GetHistorySampleCount"), .Pointer = &ATemporalEntity::execGetHistorySampleCount },
 		{ .NameUTF8 = UTF8TEXT("GetLastBlockReason"), .Pointer = &ATemporalEntity::execGetLastBlockReason },
+		{ .NameUTF8 = UTF8TEXT("GetLastTransitionAnchor"), .Pointer = &ATemporalEntity::execGetLastTransitionAnchor },
 		{ .NameUTF8 = UTF8TEXT("GetMorphProgress"), .Pointer = &ATemporalEntity::execGetMorphProgress },
 		{ .NameUTF8 = UTF8TEXT("GetTemporalCharge"), .Pointer = &ATemporalEntity::execGetTemporalCharge },
 		{ .NameUTF8 = UTF8TEXT("GetTemporalEntityId"), .Pointer = &ATemporalEntity::execGetTemporalEntityId },
+		{ .NameUTF8 = UTF8TEXT("IsAnchored"), .Pointer = &ATemporalEntity::execIsAnchored },
+		{ .NameUTF8 = UTF8TEXT("IsHistoryReplayActive"), .Pointer = &ATemporalEntity::execIsHistoryReplayActive },
 		{ .NameUTF8 = UTF8TEXT("SetAnchored"), .Pointer = &ATemporalEntity::execSetAnchored },
 		{ .NameUTF8 = UTF8TEXT("SetTemporalCharge"), .Pointer = &ATemporalEntity::execSetTemporalCharge },
 	};
 	static FTypeConstructFunc* DependentSingletons[];
 	static constexpr FClassFunctionLinkInfo FuncInfo[] = {
+		{ &Z_Construct_UFunction_ATemporalEntity_AdvanceHistoryReplay, "AdvanceHistoryReplay" }, // fea364426748edd83b2339d3aecb8f05d0e2d743
+		{ &Z_Construct_UFunction_ATemporalEntity_BeginHistoryReplay, "BeginHistoryReplay" }, // 56adcf3aad3246a7a930391c89bb3c7023f67c39
 		{ &Z_Construct_UFunction_ATemporalEntity_DisruptAnchor, "DisruptAnchor" }, // 79aa2c1056529b43822e90a38515f7c4b17d011c
+		{ &Z_Construct_UFunction_ATemporalEntity_EndHistoryReplay, "EndHistoryReplay" }, // d131d316a666f4367557cfb2a18d2b2f5f2d702c
 		{ &Z_Construct_UFunction_ATemporalEntity_GetActiveForm, "GetActiveForm" }, // af798d554eb13abbbbdd74ba4de6cf113e2c34d3
+		{ &Z_Construct_UFunction_ATemporalEntity_GetAvailableHistorySeconds, "GetAvailableHistorySeconds" }, // bc9de04492625995f1705c1fb1851222f79d6169
+		{ &Z_Construct_UFunction_ATemporalEntity_GetHistoryBufferBytes, "GetHistoryBufferBytes" }, // e74ef7318c56f17864d05d0ea35e4f33ee42188e
+		{ &Z_Construct_UFunction_ATemporalEntity_GetHistorySample, "GetHistorySample" }, // d9f8f54b8a745bb77e21d18b15c35a4ef20d488e
+		{ &Z_Construct_UFunction_ATemporalEntity_GetHistorySampleCount, "GetHistorySampleCount" }, // 7c41d7ece385db0d466d72ab7336e543cab2c61f
 		{ &Z_Construct_UFunction_ATemporalEntity_GetLastBlockReason, "GetLastBlockReason" }, // 46540213c85deb57a8e4eca3b1dc18df26269435
+		{ &Z_Construct_UFunction_ATemporalEntity_GetLastTransitionAnchor, "GetLastTransitionAnchor" }, // 4013b0f7792c4fe1f576b37cf325d990906edd62
 		{ &Z_Construct_UFunction_ATemporalEntity_GetMorphProgress, "GetMorphProgress" }, // 1860c6867e8bb7f3df2add627432723088359325
 		{ &Z_Construct_UFunction_ATemporalEntity_GetTemporalCharge, "GetTemporalCharge" }, // 2287e53240a473040cd19ee5b6a62e5b7c08976e
 		{ &Z_Construct_UFunction_ATemporalEntity_GetTemporalEntityId, "GetTemporalEntityId" }, // 57701aa22b3dd618975aa4788b8742c2dc420069
+		{ &Z_Construct_UFunction_ATemporalEntity_IsAnchored, "IsAnchored" }, // 9d36cbf762ac3bfd5abd53fde413c90df22b23f8
+		{ &Z_Construct_UFunction_ATemporalEntity_IsHistoryReplayActive, "IsHistoryReplayActive" }, // 5d200f9c56942494ea65ac48fefdaebd8ac55058
 		{ &Z_Construct_UFunction_ATemporalEntity_OnTemporalTransitionBlocked, "OnTemporalTransitionBlocked" }, // 3bbb2898e092421469287c40363c9d06f498546b
 		{ &Z_Construct_UFunction_ATemporalEntity_SetAnchored, "SetAnchored" }, // 4c11f9cce8ad1c29a7ad909295d074d24c32f98c
 		{ &Z_Construct_UFunction_ATemporalEntity_SetTemporalCharge, "SetTemporalCharge" }, // bd415864e742673b75a6f515e29fd6fc61671458
@@ -953,6 +1913,12 @@ const UECodeGen_Private::FNamePropertyParams UHT_STATICS::NewProp_PuzzleVariable
 const UECodeGen_Private::FMapPropertyParams UHT_STATICS::NewProp_PuzzleVariables = { "PuzzleVariables", nullptr, (EPropertyFlags)0x0020080000000005, UECodeGen_Private::EPropertyGenFlags::Map, nullptr, nullptr, 1, STRUCT_OFFSET(ATemporalEntity, PuzzleVariables), EMapPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_PuzzleVariables_MetaData), NewProp_PuzzleVariables_MetaData) };
 const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_FormSnapshots_Inner = { "FormSnapshots", nullptr, (EPropertyFlags)0x0000000000020000, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTemporalFormSnapshot, METADATA_PARAMS(0, nullptr) }; // 2e8b7d64cd1dfaf70117ebeb629e60d9e727e12d
 const UECodeGen_Private::FArrayPropertyParams UHT_STATICS::NewProp_FormSnapshots = { "FormSnapshots", nullptr, (EPropertyFlags)0x0020080000020015, UECodeGen_Private::EPropertyGenFlags::Array, nullptr, nullptr, 1, STRUCT_OFFSET(ATemporalEntity, FormSnapshots), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_FormSnapshots_MetaData), NewProp_FormSnapshots_MetaData) }; // 2e8b7d64cd1dfaf70117ebeb629e60d9e727e12d
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_HistoryDurationSeconds = { "HistoryDurationSeconds", nullptr, (EPropertyFlags)0x0020080000000005, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(ATemporalEntity, HistoryDurationSeconds), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HistoryDurationSeconds_MetaData), NewProp_HistoryDurationSeconds_MetaData) };
+const UECodeGen_Private::FFloatPropertyParams UHT_STATICS::NewProp_HistorySampleRateHz = { "HistorySampleRateHz", nullptr, (EPropertyFlags)0x0020080000000005, UECodeGen_Private::EPropertyGenFlags::Float, nullptr, nullptr, 1, STRUCT_OFFSET(ATemporalEntity, HistorySampleRateHz), METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_HistorySampleRateHz_MetaData), NewProp_HistorySampleRateHz_MetaData) };
+const UECodeGen_Private::FBoolPropertyParams UHT_STATICS::NewProp_bRecordTemporalHistory = { "bRecordTemporalHistory", nullptr, (EPropertyFlags)0x0020080000000005, UECodeGen_Private::EPropertyGenFlags::Bool | UECodeGen_Private::EPropertyGenFlags::NativeBool, nullptr, nullptr, 1, sizeof(bool), sizeof(ATemporalEntity), &UHT_STATICS::NewProp_bRecordTemporalHistory_SetBit, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_bRecordTemporalHistory_MetaData), NewProp_bRecordTemporalHistory_MetaData) };
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_FormHistories_Inner = { "FormHistories", nullptr, (EPropertyFlags)0x0000000000020000, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, 0, Z_Construct_UScriptStruct_FTemporalFormHistory, METADATA_PARAMS(0, nullptr) }; // ff34a2cb05959af722468f7fcf9059a39e8f7143
+const UECodeGen_Private::FArrayPropertyParams UHT_STATICS::NewProp_FormHistories = { "FormHistories", nullptr, (EPropertyFlags)0x0020080000020015, UECodeGen_Private::EPropertyGenFlags::Array, nullptr, nullptr, 1, STRUCT_OFFSET(ATemporalEntity, FormHistories), EArrayPropertyFlags::None, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_FormHistories_MetaData), NewProp_FormHistories_MetaData) }; // ff34a2cb05959af722468f7fcf9059a39e8f7143
+const UECodeGen_Private::FStructPropertyParams UHT_STATICS::NewProp_LastTransitionAnchor = { "LastTransitionAnchor", nullptr, (EPropertyFlags)0x0020080000020015, UECodeGen_Private::EPropertyGenFlags::Struct, nullptr, nullptr, 1, STRUCT_OFFSET(ATemporalEntity, LastTransitionAnchor), Z_Construct_UScriptStruct_FTemporalTransitionAnchor, METADATA_PARAMS(UE_ARRAY_COUNT(NewProp_LastTransitionAnchor_MetaData), NewProp_LastTransitionAnchor_MetaData) }; // be46fbd20bb730705ec1f2b30956bc301dfa8999
 const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] = {
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_SceneRoot,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_PastForm,
@@ -976,6 +1942,12 @@ const UECodeGen_Private::FPropertyParamsBase* const UHT_STATICS::PropPointers[] 
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_PuzzleVariables,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_FormSnapshots_Inner,
 	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_FormSnapshots,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_HistoryDurationSeconds,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_HistorySampleRateHz,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_bRecordTemporalHistory,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_FormHistories_Inner,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_FormHistories,
+	(const UECodeGen_Private::FPropertyParamsBase*)&UHT_STATICS::NewProp_LastTransitionAnchor,
 };
 static_assert(UE_ARRAY_COUNT(UHT_STATICS::PropPointers) < 2048);
 // ********** End Class ATemporalEntity Property Definitions ***************************************
@@ -1055,12 +2027,15 @@ struct UHT_STATICS
 	};
 	static constexpr FStructRegisterCompiledInInfo ScriptStructInfo[] = {
 		{ Z_Construct_UScriptStruct_FTemporalFormSnapshot, Z_Construct_UScriptStruct_FTemporalFormSnapshot_Statics::NewStructOps, TEXT("TemporalFormSnapshot"),&Z_Registration_Info_UScriptStruct_FTemporalFormSnapshot, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FTemporalFormSnapshot), 780893540U) },
+		{ Z_Construct_UScriptStruct_FTemporalHistorySample, Z_Construct_UScriptStruct_FTemporalHistorySample_Statics::NewStructOps, TEXT("TemporalHistorySample"),&Z_Registration_Info_UScriptStruct_FTemporalHistorySample, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FTemporalHistorySample), 2340572584U) },
+		{ Z_Construct_UScriptStruct_FTemporalFormHistory, Z_Construct_UScriptStruct_FTemporalFormHistory_Statics::NewStructOps, TEXT("TemporalFormHistory"),&Z_Registration_Info_UScriptStruct_FTemporalFormHistory, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FTemporalFormHistory), 4281639627U) },
+		{ Z_Construct_UScriptStruct_FTemporalTransitionAnchor, Z_Construct_UScriptStruct_FTemporalTransitionAnchor_Statics::NewStructOps, TEXT("TemporalTransitionAnchor"),&Z_Registration_Info_UScriptStruct_FTemporalTransitionAnchor, CONSTRUCT_RELOAD_VERSION_INFO(FStructReloadVersionInfo, sizeof(FTemporalTransitionAnchor), 3192323026U) },
 	};
 	static constexpr FClassRegisterCompiledInInfo ClassInfo[] = {
-		{ Z_Construct_UClass_ATemporalEntity, TEXT("ATemporalEntity"), &Z_Registration_Info_UClass_ATemporalEntity, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(ATemporalEntity), 4087574866U) },
+		{ Z_Construct_UClass_ATemporalEntity, TEXT("ATemporalEntity"), &Z_Registration_Info_UClass_ATemporalEntity, CONSTRUCT_RELOAD_VERSION_INFO(FClassReloadVersionInfo, sizeof(ATemporalEntity), 1360768758U) },
 	};
 }; // UHT_STATICS 
-static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h__Script_ChronosRift_e7bcb5df662530bfb22e6f160f2ea3cc9c8d5089{
+static FRegisterCompiledInInfo Z_CompiledInDeferFile_FID_karth_Desktop_Project_ChronosRift_Source_ChronosRift_TemporalEntity_h__Script_ChronosRift_bb9a40cdcf78143821e1cdb61df43ab31fa15401{
 	TEXT("/Script/ChronosRift"),
 	UHT_STATICS::ClassInfo, UE_ARRAY_COUNT(UHT_STATICS::ClassInfo),
 	UHT_STATICS::ScriptStructInfo, UE_ARRAY_COUNT(UHT_STATICS::ScriptStructInfo),

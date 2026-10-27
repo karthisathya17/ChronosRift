@@ -5,26 +5,26 @@
 ### P0 — Project setup
 
 - [x] Pin Unreal Engine 5.8 and create the C++ project/module and game/editor targets.
-- [ ] Create Perforce depot/workspaces (or approved equivalent), ignore rules, branch policy, and code review path.
-- [ ] Add empty test map, player controller, input mapping, debug HUD, and build smoke check.
-- [ ] Define baseline platform profile: resolution, quality, target frame rate, and memory budget.
+- [ ] Create Perforce depot/workspaces (or approved equivalent), branch policy, and code review path. A UE-aware `.gitignore` is now present; the VCS workflow still needs to be agreed and established.
+- [x] Add empty test map, player controller, input mapping, debug HUD, and compile smoke check. Runtime behavior remains pending the Phase 1 preview pass.
+- [x] Define provisional Windows PC baseline: 1080p, Medium quality, 60 FPS, 8 GiB process memory; Chrono history ≤50 MiB for 15 active entities. Record representative CPU/GPU before the final feasibility gate.
 
 ### P1 — SPTE and TCL
 
 - [x] Stable SPTE ID and root/base transform.
 - [x] Past, Present, Future form component slots.
 - [x] TCL clamp, threshold bands, deterministic morph progress, and reversible scrubbing.
-- [ ] Per-form payload save/restore and transition anchor node.
+- [x] Per-form transform/velocity snapshots and transition anchor node; form-specific mutation payloads still need definition and implementation.
 - [ ] Debug visualization for field radius, active form, TCL, progress, and blocked state.
 
 ### P2 — Replay and physics safety
 
-- [ ] Fixed-rate per-form history ring buffer (30 seconds at 30 Hz initial target).
-- [ ] Sample/interpolate transform and velocity; replay without reverse-stepping Chaos.
+- [x] Fixed-rate per-form history ring buffer (30 seconds at 30 Hz initial target).
+- [x] Wire per-form history sampling/interpolation into a hold-to-rewind replay API without reverse-stepping Chaos. Runtime behavior and release-velocity handling still need preview validation.
 - [ ] Safe collision hand-off and swept destination volume check.
 - [ ] Dynamic obstacle displacement based on morph progress; immovable obstacle hard stop.
 - [ ] Volatile field-exit reversion with player/attachment overlap protection.
-- [ ] Anchor and Disruptor Pulse; decide simultaneous anchor cap.
+- [ ] Anchor and Disruptor Pulse. Initial prototype cap is 3 active charges; disruption refunds the charge.
 
 ### P3 — Graybox rooms
 
@@ -59,8 +59,15 @@
 
 ## Open decisions before code freeze
 
-1. Anchor concurrency cap and whether charge refund is full.
-2. Exact collision mode during visual morph and collision-safe field-exit behavior.
-3. Whether default-reset child forms regenerate on every re-growth or resume if the same TCL branch is revisited.
-4. Velocity sign convention for rewind playback and release.
-5. Baseline hardware/resolution and whether 120 FPS is a stretch profile only.
+1. Exact collision-safe field-exit behavior.
+2. Whether default-reset child forms regenerate on every re-growth or resume if the same TCL branch is revisited.
+3. Velocity sign convention for replay release and how moving platforms/contacts reconcile.
+4. Representative CPU/GPU for the 1080p/60 baseline and whether 120 FPS is a stretch profile only.
+
+## Provisional baseline profile
+
+- Platform: Windows 10/11 PC with a DirectX 12-capable GPU.
+- Resolution and quality: 1920×1080 at Medium preset for the first profiling pass.
+- Frame-rate target: 60 FPS (16.67 ms frame budget).
+- Memory: 8 GiB process working-set budget for the prototype; temporal history ≤50 MiB with 15 active entities.
+- Hardware reference: capture the CPU, GPU, driver, and RAM used for the final gate before making a minimum-spec claim.
